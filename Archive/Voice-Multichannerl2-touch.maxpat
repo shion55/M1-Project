@@ -4302,7 +4302,7 @@
 									"numoutlets" : 1,
 									"outlettype" : [ "" ],
 									"patching_rect" : [ 74.074071645736694, 991.11107861995697, 251.0, 22.0 ],
-									"text" : "readtrack audio recordings/speech_0001.wav"
+									"text" : "readtrack audio Patcher:/recordings/speech_0001.wav"
 								}
 
 							}
@@ -12509,14 +12509,12 @@
 			}
 , 			{
 				"name" : "avseed_pianoroll.js",
-				"bootpath" : "~/Desktop/M1-Project",
 				"patcherrelativepath" : ".",
 				"type" : "TEXT",
 				"implicit" : 1
 			}
 , 			{
 				"name" : "avseed_poly_engine.js",
-				"bootpath" : "~/Desktop/M1-Project",
 				"patcherrelativepath" : ".",
 				"type" : "TEXT",
 				"implicit" : 1

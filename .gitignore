@@ -6,6 +6,9 @@
 [Bb]uilds/
 [Ll]ogs/
 [Uu]ser[Ss]ettings/
+/M1projectUnity/.utmp/
+/M1projectUnity/.cxx/
+/M1projectUnity/M1projectUnity.slnx
 
 # IDE
 .vs/
@@ -16,3 +19,11 @@
 # OS
 .DS_Store
 Thumbs.db
+
+# Ableton Live のバックアップと解析キャッシュ
+/Ableton/**/Backup/
+/Ableton/**/*.asd
+
+# Max の実行時録音
+/recordings/
+/Archive/recordings/

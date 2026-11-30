@@ -144,11 +144,11 @@
 									"outlettype" : [ "", "", "" ],
 									"patching_rect" : [ 52.941178143024445, 115.686278164386749, 156.0, 22.0 ],
 									"saved_object_attributes" : 									{
-										"filename" : "v13_arms_step1.js",
+										"filename" : "Patcher:/../Max/v13_arms_step1.js",
 										"parameter_enable" : 0
 									}
 ,
-									"text" : "js v13_arms_step1.js"
+									"text" : "js Patcher:/../Max/v13_arms_step1.js"
 								}
 
 							}
@@ -6573,7 +6573,7 @@
 									"numoutlets" : 1,
 									"outlettype" : [ "" ],
 									"patching_rect" : [ 40.0, 800.0, 251.0, 22.0 ],
-									"text" : "readtrack audio recordings/speech_0001.wav"
+									"text" : "readtrack audio Patcher:/recordings/speech_0001.wav"
 								}
 
 							}
@@ -9291,8 +9291,7 @@
 			}
 , 			{
 				"name" : "v13_arms_step1.js",
-				"bootpath" : "~/Desktop/M1-Project",
-				"patcherrelativepath" : ".",
+				"patcherrelativepath" : "../Max",
 				"type" : "TEXT",
 				"implicit" : 1
 			}
