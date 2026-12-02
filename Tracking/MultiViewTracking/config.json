@@ -1,0 +1,18 @@
+{
+  "backend": "DSHOW",
+  "cameras": [
+    {"name": "camera_A", "device_name": "HD Pro Webcam C920", "width": 1920, "height": 1080, "fps": 30, "fourcc": "MJPG"},
+    {"name": "camera_B", "device_name": "Q8 HD Webcam", "width": 1920, "height": 1080, "fps": 30, "fourcc": "MJPG"}
+  ],
+  "runtime": {
+    "device": "cuda",
+    "mode": "lightweight",
+    "pose_width": 1280,
+    "osc_host": "127.0.0.1",
+    "osc_port": 9010,
+    "osc_targets": [],
+    "circle_radius_m": null,
+    "zone_radius_m": 1.25
+  },
+  "board": {"columns": 4, "rows": 5, "square_mm": 130.0, "marker_mm": 91.0, "dictionary": "DICT_4X4_50"}
+}
