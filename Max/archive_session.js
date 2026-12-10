@@ -1,25 +1,19 @@
-// Max legacy js (ES5). File operations and recording lifecycle only.
-// Audio recording, granular synthesis and gain are performed by Max objects.
+// Max legacy js (ES5). Archive selection and consent for saving speech clips.
 autowatch = 1;
 inlets = 1;
-outlets = 5; // capture commands; slots 1–4
+outlets = 5; // write approved speech clip; slots 1–4
 
 var SLOT_COUNT = 4;
-var MAX_MS = 10000;
-var CAPTURE = 0;
+var SAVE = 0;
 var allowed = false;
 var recordOn = false;
 var experienceOn = false;
 var sessionOpen = false;
-var capturing = false;
 var saved = false;
-var syncPosition = 0;
-var recordedMs = 0;
-var speechRange = null;
+var clipReady = false;
 
 // ---- Output helpers -------------------------------------------------------
 function report(message) { post('[archive] ' + message + '\n'); }
-function captureCommand() { outlet(CAPTURE, arrayfromargs(arguments)); }
 function clearSlots() {
     for (var i = 0; i < SLOT_COUNT; i++) outlet(i + 1, ['length', 0.0]);
 }
@@ -119,72 +113,36 @@ function nextFilename() {
     return scan.directory + 'speech_' + number + '.wav';
 }
 
-// ---- Capture -------------------------------------------------------------
-function startCapture() {
-    if (!allowed) return;
-    captureCommand('buffer', 'setsize', MAX_MS, 1);
-    captureCommand('buffer', 'clear');
-    captureCommand('record', 'reset');
-    syncPosition = 0;
-    capturing = true;
-    captureCommand('record', 1);
-}
-function stopCapture() {
-    if (!capturing) return;
-    captureCommand('snapshot', 'bang'); // synchronous return via sync()
-    captureCommand('record', 0);
-    capturing = false;
-    recordedMs = Math.min(MAX_MS, Math.max(0, syncPosition * MAX_MS));
-}
-function discardCapture() {
-    stopCapture();
-    recordedMs = 0;
-    speechRange = null;
-    saved = false;
-    captureCommand('buffer', 'clear');
-}
-function saveCapture() {
-    if (!allowed || saved || recordedMs < 20) return;
+function saveClip() {
+    if (!allowed || !experienceOn || !clipReady || recordOn || saved) return;
     try {
         var path = nextFilename.call(this);
-        var start = 0;
-        var end = recordedMs;
-        if (speechRange) {
-            var a = Math.max(0, speechRange[0]);
-            var b = Math.min(recordedMs, speechRange[1]);
-            if (b - a >= 20) { start = a; end = b; }
-        }
-        captureCommand('buffer', 'crop', start, end);
-        captureCommand('buffer', 'writewave', path);
         saved = true;
-        report('writewave requested: ' + path);
+        outlet(SAVE, 'write_clip', path);
+        report('Speech clip write requested: ' + path);
     } catch (error) { report('save failed: ' + error.message); }
 }
 
 // ---- Messages from Max ---------------------------------------------------
 function consent(value) {
     allowed = Number(value) === 1;
-    if (!allowed) discardCapture();
+    saveClip.call(this);
 }
 function record(value) {
     var on = Number(value) === 1;
     if (on === recordOn) return;
     recordOn = on;
-    if (!on) { stopCapture(); return; }
+    if (!on) { saveClip.call(this); return; }
     if (!sessionOpen) {
         selectFiles.call(this); // before the current take can be saved
         sessionOpen = true;
     }
-    discardCapture(); // retries replace the previous take
-    startCapture();
+    clipReady = false;
+    saved = false;
 }
-function sync(value) {
-    syncPosition = Math.max(0, Math.min(1, Number(value) || 0));
-}
-function speechdur(start, end) {
-    if (capturing || recordedMs <= 0) return;
-    start = Number(start); end = Number(end);
-    if (isFinite(start) && isFinite(end) && end > start) speechRange = [start, end];
+function speech_ready(value) {
+    clipReady = Number(value) === 1;
+    saveClip.call(this);
 }
 function experience(value) {
     var on = Number(value) === 1;
@@ -192,14 +150,14 @@ function experience(value) {
     experienceOn = on;
     if (on) {
         if (!sessionOpen) { selectFiles.call(this); sessionOpen = true; }
-        stopCapture();
-        saveCapture.call(this);
+        saveClip.call(this);
     } else {
         reset();
     }
 }
 function reset() {
-    discardCapture();
+    clipReady = false;
+    saved = false;
     allowed = false;
     recordOn = false;
     experienceOn = false;
