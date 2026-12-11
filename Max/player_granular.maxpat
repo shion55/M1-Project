@@ -228,7 +228,7 @@
 						"resampleaudioinput" : 0,
 						"verbose" : 1
 					},
-					"text" : "mubu.granular~ 1 voiceDB @audio audio @play 0 @resampling 0 @resamplingvar 0 @centered 0"
+					"text" : "mubu.granular~ 1 voiceDB @audio audio @play 0 @resampling 0 @resamplingvar 0 @centered 0 @outputposition 1"
 				}
 			},
 			{
@@ -425,32 +425,104 @@
 			},
 			{
 				"box" : {
-					"id" : "duration-value",
+					"id" : "elevation",
+					"maxclass" : "inlet",
+					"numinlets" : 0,
+					"numoutlets" : 1,
+					"patching_rect" : [ 609.0, 104.0, 30.0, 30.0 ],
+					"index" : 3,
+					"comment" : "Hand elevation",
+					"outlettype" : [ "" ]
+				}
+			},
+			{
+				"box" : {
+					"id" : "band-profile",
+					"maxclass" : "newobj",
+					"numinlets" : 0,
+					"numoutlets" : 1,
+					"patching_rect" : [ 724.0, 256.0, 156.0, 26.0 ],
+					"text" : "r m1_band_state",
+					"style" : "M1_Base",
+					"outlettype" : [ "" ]
+				}
+			},
+			{
+				"box" : {
+					"id" : "hand-settings",
+					"maxclass" : "newobj",
+					"numinlets" : 3,
+					"numoutlets" : 3,
+					"patching_rect" : [ 711.0, 291.0, 184.0, 26.0 ],
+					"text" : "js hand_grain_settings.js",
+					"style" : "M1_Base",
+					"outlettype" : [ "", "", "" ]
+				}
+			},
+			{
+				"box" : {
+					"id" : "grain-ranges",
+					"maxclass" : "newobj",
+					"patching_rect" : [ 943.0, 256.0, 179.0, 26.0 ],
+					"numinlets" : 0,
+					"numoutlets" : 1,
+					"text" : "r m1_band_grain_ranges",
+					"style" : "M1_Base",
+					"outlettype" : [ "" ]
+				}
+			},
+			{
+				"box" : {
+					"id" : "similarity-position",
+					"maxclass" : "outlet",
+					"numinlets" : 1,
+					"numoutlets" : 0,
+					"patching_rect" : [ 720, 535, 28, 24 ],
+					"comment" : "実際の再生位置 (ms)",
+					"index" : 2
+				}
+			},
+			{
+				"box" : {
+					"id" : "similarity-band",
+					"maxclass" : "outlet",
+					"numinlets" : 1,
+					"numoutlets" : 0,
+					"patching_rect" : [ 830, 535, 28, 24 ],
+					"comment" : "帯からの補間値 (0–1)",
+					"index" : 3
+				}
+			},
+			{
+				"box" : {
+					"id" : "plot-grain",
 					"maxclass" : "newobj",
 					"numinlets" : 1,
-					"numoutlets" : 2,
-					"patching_rect" : [ 670.0, 205.0, 119.0, 22.0 ],
-					"text" : "route duration",
-					"outlettype" : [ "", "" ]
+					"numoutlets" : 1,
+					"patching_rect" : [ 525, 470, 145, 24 ],
+					"text" : "prepend query_grain",
+					"outlettype" : [ "" ]
+				}
+			},
+			{
+				"box" : {
+					"id" : "plot-send",
+					"maxclass" : "newobj",
+					"numinlets" : 1,
+					"numoutlets" : 0,
+					"patching_rect" : [ 525, 505, 175, 24 ],
+					"text" : "s m1_similarity_input",
+					"outlettype" : [  ]
 				}
 			}
 		],
 		"lines" : [
 			{
-				"patchline" : 				{
+				"patchline" : {
 					"destination" : [ "position-values", 0 ],
-					"source" : [ "azimuth", 0 ]
+					"source" : [ "azimuth", 0 ],
+					"order" : 0
 				}
-
-			},
-			{
-				"patchline" : 				{
-					"color" : [ 0.46, 0.47, 0.5, 0.92 ],
-					"destination" : [ "granulator", 0 ],
-					"midpoints" : [ 668.474365651607513, 134.0, 637.0, 134.0, 637.0, 334.0, 45.397436261177063, 334.0 ],
-					"source" : [ "duration", 0 ]
-				}
-
 			},
 			{
 				"patchline" : 				{
@@ -496,15 +568,6 @@
 					"color" : [ 0.16, 0.5, 0.41, 0.92 ],
 					"destination" : [ "obj-3", 0 ],
 					"source" : [ "pack", 0 ]
-				}
-
-			},
-			{
-				"patchline" : 				{
-					"color" : [ 0.46, 0.47, 0.5, 0.92 ],
-					"destination" : [ "granulator", 0 ],
-					"midpoints" : [ 798.388896882534027, 359.0, 45.397436261177063, 359.0 ],
-					"source" : [ "period", 0 ]
 				}
 
 			},
@@ -584,14 +647,78 @@
 			{
 				"patchline" : {
 					"source" : [ "duration", 0 ],
-					"destination" : [ "duration-value", 0 ]
+					"destination" : [ "hand-settings", 0 ]
 				}
 			},
 			{
 				"patchline" : {
-					"source" : [ "duration-value", 0 ],
+					"source" : [ "period", 0 ],
+					"destination" : [ "hand-settings", 0 ]
+				}
+			},
+			{
+				"patchline" : {
+					"source" : [ "band-profile", 0 ],
+					"destination" : [ "hand-settings", 0 ]
+				}
+			},
+			{
+				"patchline" : {
+					"source" : [ "azimuth", 0 ],
+					"destination" : [ "hand-settings", 1 ],
+					"order" : 1,
+					"midpoints" : [ 45.4, 141.0, 616.0, 141.0, 616.0, 279.0, 802.0, 279.0 ]
+				}
+			},
+			{
+				"patchline" : {
+					"source" : [ "elevation", 0 ],
+					"destination" : [ "hand-settings", 2 ],
+					"midpoints" : [ 618.5, 148.0, 636.0, 148.0, 636.0, 284.0, 885.5, 284.0 ]
+				}
+			},
+			{
+				"patchline" : {
+					"source" : [ "hand-settings", 0 ],
+					"destination" : [ "granulator", 0 ],
+					"midpoints" : [ 720.5, 357.0, 45.4, 357.0 ]
+				}
+			},
+			{
+				"patchline" : {
+					"source" : [ "grain-ranges", 0 ],
+					"destination" : [ "hand-settings", 0 ]
+				}
+			},
+			{
+				"patchline" : {
+					"source" : [ "hand-settings", 1 ],
 					"destination" : [ "position-values", 3 ],
-					"midpoints" : [ 677.0, 249.0, 624.0, 249.0, 624.0, 150.0, 296.0, 150.0 ]
+					"midpoints" : [ 886.0, 328.0, 622.0, 328.0, 622.0, 150.0, 297.0, 150.0 ]
+				}
+			},
+			{
+				"patchline" : {
+					"destination" : [ "similarity-position", 0 ],
+					"source" : [ "position-map", 0 ]
+				}
+			},
+			{
+				"patchline" : {
+					"destination" : [ "similarity-band", 0 ],
+					"source" : [ "hand-settings", 2 ]
+				}
+			},
+			{
+				"patchline" : {
+					"destination" : [ "plot-grain", 0 ],
+					"source" : [ "granulator", 1 ]
+				}
+			},
+			{
+				"patchline" : {
+					"destination" : [ "plot-send", 0 ],
+					"source" : [ "plot-grain", 0 ]
 				}
 			}
 		],

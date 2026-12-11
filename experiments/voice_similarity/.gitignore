@@ -1,0 +1,9 @@
+/.cache/
+/audio/
+/recordings/
+/datasets/
+*.[wW][aA][vV]
+*.[zZ][iI][pP]
+*.[aA][iI][fF]*
+*.[fF][lL][aA][cC]
+*.[mM][uU][bB][uU]

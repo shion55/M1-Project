@@ -12,6 +12,12 @@ var enabled = false;
 var focused = false;
 var windowActive = true;
 var draggedHand = null;
+var bandEditing = false;
+var bandEnabled = false;
+var bandHalfWidth = 12;
+var bandCurve = [];
+var bandStroke = null;
+var bandAccent = [0.922, 0.710, 0.330]; // M1_Base selection color
 var held = {};
 var hands = {
     L: { az: 180, up: -90, valid: false, color: [0.28, 0.78, 1, 1] },
@@ -60,6 +66,7 @@ function paint() {
     mgraphics.select_font_face("Arial");
     mgraphics.set_font_size(9);
 
+    drawBand(p);
     var az, up, x, y;
     for (az = 0; az <= 360; az += 45) {
         x = p.x + p.w * az / 360;
@@ -72,14 +79,51 @@ function paint() {
         label(up + "\u00b0", 6, y + 3, textColor);
     }
 
-    label(focused && testing ? "KEYBOARD ACTIVE" : "CLICK TO SELECT", 8, 14, textColor);
+    var heading = bandEditing ? "BAND EDIT  |  DRAG TO DRAW" :
+        focused && testing ? "KEYBOARD ACTIVE" : "CLICK TO SELECT";
+    label(heading, 8, 14, textColor);
     drawHand("L", p, 8, size[1] - 8);
     drawHand("R", p, 110, size[1] - 8);
-    if (focused && testing) {
-        mgraphics.set_source_rgba(0.66, 0.76, 0.86, 1);
+    if (bandEditing || (focused && testing)) {
+        if (bandEditing) mgraphics.set_source_rgba(bandAccent.concat(1));
+        else mgraphics.set_source_rgba(0.66, 0.76, 0.86, 1);
         mgraphics.rectangle(0.5, 0.5, size[0] - 1, size[1] - 1);
         mgraphics.stroke();
     }
+}
+
+function bandPoint(p, i, offset, first) {
+    var elevation = clamp(bandCurve[i % bandCurve.length] + offset, -90, 90);
+    var x = p.x + p.w * i / bandCurve.length;
+    var y = p.y + p.h * (90 - elevation) / 180;
+    if (first) mgraphics.move_to(x, y);
+    else mgraphics.line_to(x, y);
+}
+
+function drawBand(p) {
+    var count = bandCurve.length;
+    if (!count) return;
+    mgraphics.set_source_rgba(bandAccent.concat(bandEnabled || bandEditing ? 0.27 : 0.10));
+    var i;
+    for (i = 0; i <= count; i++) bandPoint(p, i, bandHalfWidth, i === 0);
+    for (i = count; i >= 0; i--) bandPoint(p, i, -bandHalfWidth, false);
+    mgraphics.close_path();
+    mgraphics.fill();
+    mgraphics.set_source_rgba(bandAccent.concat(bandEnabled || bandEditing ? 0.90 : 0.36));
+    mgraphics.set_line_width(1.5);
+    for (i = 0; i <= count; i++) bandPoint(p, i, 0, i === 0);
+    mgraphics.stroke();
+    mgraphics.set_line_width(1);
+}
+
+function band_state(on, editing, width) {
+    var nextEditing = editing !== 0;
+    if (nextEditing !== bandEditing) stopMovement();
+    bandEditing = nextEditing;
+    bandEnabled = on !== 0;
+    bandHalfWidth = width;
+    bandCurve = arrayfromargs(arguments).slice(6);
+    mgraphics.redraw();
 }
 
 function drawHand(side, p, textX, textY) {
@@ -101,20 +145,41 @@ function onresize() {
 onresize.local = 1;
 
 function onclick(x, y, button, modifier, shift) {
+    var p = plot();
+    var onPlot = x >= p.x && x <= p.x + p.w && y >= p.y && y <= p.y + p.h;
+    if (bandEditing) {
+        if (onPlot) drawStroke(x, y);
+        return;
+    }
     if (!testing) return;
     outlet(0, player);
-    var p = plot();
-    if (!enabled || x < p.x || x > p.x + p.w || y < p.y || y > p.y + p.h) return;
+    if (!enabled || !onPlot) return;
     draggedHand = shift ? "R" : "L";
     movePointer(x, y);
 }
 onclick.local = 1;
 
 function ondrag(x, y, button) {
+    if (bandEditing) {
+        if (!button) bandStroke = null;
+        else if (bandStroke) drawStroke(x, y);
+        return;
+    }
     if (!button) draggedHand = null;
     if (draggedHand !== null && testing && enabled) movePointer(x, y);
 }
 ondrag.local = 1;
+
+function drawStroke(x, y) {
+    var p = plot();
+    var point = {
+        az: 360 * clamp((x - p.x) / p.w, 0, 1),
+        up: 90 - 180 * clamp((y - p.y) / p.h, 0, 1)
+    };
+    var previous = bandStroke || point;
+    bandStroke = point;
+    messnamed("m1_band_control", "stroke", previous.az, previous.up, point.az, point.up);
+}
 
 function movePointer(x, y) {
     var p = plot();
@@ -157,7 +222,7 @@ function msg_int(value) {
 }
 
 function keydown(code) {
-    if (!testing || !enabled || !focused || !windowActive || !directions[code] || held[code]) return;
+    if (bandEditing || !testing || !enabled || !focused || !windowActive || !directions[code] || held[code]) return;
     var starting = Object.keys(held).length === 0;
     held[code] = true;
     step();
@@ -172,6 +237,7 @@ function keyrelease(code) {
 function stopMovement() {
     held = {};
     draggedHand = null;
+    bandStroke = null;
     movement.cancel();
 }
 

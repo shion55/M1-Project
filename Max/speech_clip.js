@@ -1,6 +1,6 @@
 // Runs in Max v8. Only speech timestamps cross back from the Python process.
 inlets = 1;
-outlets = 1;
+outlets = 2; // VAD、切り出し済み Query
 
 let raw = null;
 let playback = null;
@@ -9,8 +9,10 @@ let recording = false;
 let waitingForStop = false;
 let ready = false;
 let pending = null;
+let queryTransfer = null;
 const exportTask = new Task(exportRecording, this);
 const sendTask = new Task(sendAudio, this);
+const queryTask = new Task(sendQuery, this);
 // MuBu's array append can wrap the frame count at 65,536.
 const APPEND_FRAMES = 16384;
 
@@ -21,6 +23,9 @@ function invalidate() {
     ready = false;
     exportTask.cancel();
     sendTask.cancel();
+    queryTask.cancel();
+    queryTransfer = null;
+    outlet(1, "reset_take", takeId);
     outlet(0, "cancel");
     messnamed("speech_clip_ready", 0);
     if (!playback) playback = new MubuJS("voiceDB");
@@ -165,7 +170,45 @@ function vad_result(id, ...boundaries) {
     messnamed("startPos", 0);
     messnamed("endPos", clip.length * 1000 / rate);
     ready = true;
+    beginQueryTransfer(id, rate, clip);
     messnamed("speech_clip_ready", 1);
+}
+
+function beginQueryTransfer(id, rate, samples) {
+    queryTask.cancel();
+    queryTransfer = { id, rate, samples: Float32Array.from(samples), sent: 0 };
+    outlet(1, "query_begin", id, rate, queryTransfer.samples.length);
+    queryTask.schedule(0);
+}
+
+function query_resend(id) {
+    if (!ready || id !== takeId || !playback) return;
+    const track = playback.gettrack(1, "audio");
+    if (!track) return;
+    try {
+        const samples = track.getmxcolumn(1);
+        if (samples && samples.length) beginQueryTransfer(id, Math.round(track.samplerate), samples);
+    } catch (error) {
+        post("[speech] Could not resend the current clip: " + error.message + "\n");
+    } finally {
+        track.release();
+    }
+}
+
+function sendQuery() {
+    const request = queryTransfer;
+    if (!request) return;
+    for (let i = 0; i < 8 && request.sent < request.samples.length; i++) {
+        const chunk = Array.from(request.samples.subarray(request.sent, request.sent + 512));
+        request.sent += chunk.length;
+        outlet(1, ["query_chunk", request.id, ...chunk]);
+    }
+    if (request !== queryTransfer) return;
+    if (request.sent < request.samples.length) queryTask.schedule(1);
+    else {
+        queryTransfer = null;
+        outlet(1, "query_end", request.id);
+    }
 }
 
 function write_clip(path) {
@@ -184,4 +227,5 @@ function write_clip(path) {
 function notifydeleted() {
     exportTask.cancel();
     sendTask.cancel();
+    queryTask.cancel();
 }

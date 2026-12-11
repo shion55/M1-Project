@@ -1,8 +1,8 @@
 autowatch = 1;
-inlets = 4;
+inlets = 5;
 outlets = 2;
 
-var state = [0, 0, 0, 0];
+var state = [0, 0, 0, 0, 1];
 
 function msg_int(value) {
     state[inlet] = value ? 1 : 0;
@@ -11,7 +11,7 @@ function msg_int(value) {
 
 function update() {
     var archiveMute = state[0];
-    var archiveSolo = state[1];
+    var archiveSolo = state[1] && state[4];
     var granularMute = state[2];
     var granularSolo = state[3];
     var anySolo = archiveSolo || granularSolo;
