@@ -213,10 +213,30 @@ async function calculate(requested) {
     }
 }
 
-max.addHandler('enable', value => {
+function setEnabled(value) {
     enabled = value === 1;
     if (!enabled) activeFiles.clear();
     if (enabled && !snapshot) snapshot = sourceFiles(archiveCutoff).catch(error => ({ error }));
+}
+
+max.addHandler('enable', value => {
+    setEnabled(value);
+    schedule();
+});
+max.addHandler('settings_batch', (on, mode, span, step, count, ...weights) => {
+    if (weights.length !== 7 || ![on, mode, span, step, count, ...weights].every(Number.isFinite)) return;
+    const next = {
+        mode: clamp(Math.round(mode), 0, 4),
+        span: clamp(Math.round(span), 40, 2000),
+        step: clamp(Math.round(step), 10, 2000),
+        count: clamp(Math.round(count), 1, 100),
+        weights: weights.map(n => clamp(n, 0, 5))
+    };
+    if (enabled === (on === 1) && settings.mode === next.mode && settings.span === next.span &&
+        settings.step === next.step && settings.count === next.count &&
+        settings.weights.every((weight, i) => weight === next.weights[i])) return;
+    Object.assign(settings, next);
+    setEnabled(on);
     schedule();
 });
 max.addHandler('reset_take', (id, before) => {

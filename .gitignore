@@ -27,3 +27,6 @@ Thumbs.db
 # Max の実行時録音
 /recordings/
 /Archive/recordings/
+
+/Max/settings/local.json
+/Max/settings/test_archive.local.json

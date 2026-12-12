@@ -1,7 +1,7 @@
 // Shared band settings. The first sample is also the center at 360 degrees.
 autowatch = 1;
 inlets = 1;
-outlets = 0;
+outlets = 1; // Settings snapshot and restore acknowledgement
 
 var SAMPLE_DEGREES = 5;
 var SAMPLE_COUNT = 360 / SAMPLE_DEGREES;
@@ -41,6 +41,7 @@ var enabled = 0;
 var editing = 0;
 var curve = flatCurve();
 var selected = 0;
+var defaultProfile = snapshotProfile();
 
 function clamp(value, low, high) {
     return Math.max(low, Math.min(high, value));
@@ -187,7 +188,7 @@ function save_profile(path) {
     }
     try {
         file.position = 0;
-        file.writestring(JSON.stringify({version: 2, curve: curve, settings: settings}, null, 2));
+        file.writestring(JSON.stringify(snapshotProfile(), null, 2));
         file.eof = file.position;
     } finally {
         file.close();
@@ -203,31 +204,75 @@ function load_profile(path) {
     try {
         // A band profile is a small JSON file. Keep the active curve on any error.
         if (file.eof > 32768) throw new Error("Profile is too large.");
-        var data = JSON.parse(file.readstring(file.eof));
-        if ((data.version !== 1 && data.version !== 2) || !Array.isArray(data.curve) ||
-            data.curve.length !== SAMPLE_COUNT ||
-            !data.curve.every(function (value) { return typeof value === "number" && isFinite(value); }) ||
-            !data.settings) throw new Error("Invalid band profile.");
-        for (var name in limits) {
-            if (data.version === 1 && Object.prototype.hasOwnProperty.call(rangeDefaults, name)) {
-                data.settings[name] = rangeDefaults[name];
-            }
-            var value = data.settings[name];
-            if (typeof value !== "number" || !isFinite(value) ||
-                value < limits[name][0] || value > limits[name][1] ||
-                ((name === "random_points" || name === "random_grains") && value !== Math.round(value)) ||
-                (name.slice(-4) === "_min" && value > data.settings[name.slice(0, -4) + "_max"])) {
-                throw new Error("Invalid parameter: " + name);
-            }
-        }
-        curve = data.curve.map(function (value) { return clamp(value, -90, 90); });
-        for (name in limits) settings[name] = data.settings[name];
-        syncControls.call(this);
-        publish();
-        publishRanges();
+        applyProfile.call(this, validateProfile(JSON.parse(file.readstring(file.eof))));
     } catch (error) {
         post("[band] " + error.message + "\n");
     } finally {
         file.close();
     }
+}
+
+function snapshotProfile() {
+    var values = {};
+    for (var name in settings) values[name] = settings[name];
+    return {version: 2, curve: curve.slice(), settings: values};
+}
+
+function validateProfile(data) {
+    if (!data || (data.version !== 1 && data.version !== 2) || !Array.isArray(data.curve) ||
+        data.curve.length !== SAMPLE_COUNT ||
+        !data.curve.every(function (value) { return typeof value === "number" && isFinite(value); }) ||
+        !data.settings) throw new Error("Invalid band profile.");
+    var values = {};
+    for (var name in limits) {
+        var value = data.version === 1 && Object.prototype.hasOwnProperty.call(rangeDefaults, name) ?
+            rangeDefaults[name] : data.settings[name];
+        if (typeof value !== "number" || !isFinite(value) ||
+            value < limits[name][0] || value > limits[name][1] ||
+            ((name === "random_points" || name === "random_grains") && value !== Math.round(value))) {
+            throw new Error("Invalid parameter: " + name);
+        }
+        values[name] = value;
+    }
+    for (name in rangeDefaults) {
+        if (name.slice(-4) === "_min" && values[name] > values[name.slice(0, -4) + "_max"]) {
+            throw new Error("Invalid parameter: " + name);
+        }
+    }
+    return {
+        curve: data.curve.map(function (value) { return clamp(value, -90, 90); }),
+        settings: values
+    };
+}
+
+function applyProfile(profile) {
+    curve = profile.curve;
+    settings = profile.settings;
+    syncControls.call(this);
+    publish();
+    publishRanges();
+}
+
+function settings_snapshot() {
+    outlet(0, "band_snapshot", JSON.stringify({enabled: enabled, profile: snapshotProfile()}));
+}
+
+function settings_apply(json) {
+    try {
+        var data = JSON.parse(json);
+        if (!data || (data.enabled !== 0 && data.enabled !== 1)) throw new Error("Invalid band enable value.");
+        var profile = validateProfile(data.profile);
+        enabled = data.enabled;
+        setControl.call(this, "enabled", enabled);
+        applyProfile.call(this, profile);
+    } catch (error) {
+        post("[band] " + error.message + "\n");
+        outlet(0, "band_applied", 0);
+        return;
+    }
+    outlet(0, "band_applied", 1);
+}
+
+function settings_reset() {
+    settings_apply.call(this, JSON.stringify({enabled: 0, profile: defaultProfile}));
 }

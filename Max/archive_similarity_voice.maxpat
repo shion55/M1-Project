@@ -457,130 +457,81 @@
         }
       },
       {
-        "box": {
-          "id": "volume",
-          "maxclass": "newobj",
-          "numinlets": 0,
-          "numoutlets": 1,
-          "patching_rect": [
-            688,
-            183,
-            170,
-            24
-          ],
-          "outlettype": [
-            ""
-          ],
-          "text": "r m1_similarity_gain"
-        }
+          "box": {
+              "id": "volume",
+              "maxclass": "newobj",
+              "numinlets": 0,
+              "numoutlets": 1,
+              "patching_rect": [ 610, 185, 170, 24 ],
+              "outlettype": [ "" ],
+              "text": "r m1_similarity_gain"
+          }
       },
       {
-        "box": {
-          "id": "gain-values",
-          "maxclass": "newobj",
-          "numinlets": 5,
-          "numoutlets": 1,
-          "patching_rect": [
-            609,
-            253,
-            372,
-            24
-          ],
-          "outlettype": [
-            ""
-          ],
-          "text": "pak 0. 0 0.15 160. 55."
-        }
+          "box": {
+              "id": "gain-values",
+              "maxclass": "newobj",
+              "numinlets": 6,
+              "numoutlets": 1,
+              "patching_rect": [ 725, 253, 500, 24 ],
+              "outlettype": [ "" ],
+              "text": "pak 0. 0 0.15 160. 55. 1."
+          }
       },
       {
-        "box": {
-          "id": "curve",
-          "maxclass": "newobj",
-          "numinlets": 1,
-          "numoutlets": 1,
-          "patching_rect": [
-            609,
-            286,
-            300,
-            24
-          ],
-          "outlettype": [
-            "float"
-          ],
-          "text": "expr $f1*$i2*$f3 / max(1.\\,$f4/$f5)"
-        }
+          "box": {
+              "id": "curve",
+              "maxclass": "newobj",
+              "numinlets": 1,
+              "numoutlets": 1,
+              "patching_rect": [ 725, 286, 508, 24 ],
+              "outlettype": [ "float" ],
+              "text": "expr $f1*$i2*$f3 / pow(max(1.\\,$f4/$f5)\\,$f6)"
+          }
       },
       {
-        "box": {
-          "id": "fade",
-          "maxclass": "newobj",
-          "numinlets": 2,
-          "numoutlets": 1,
-          "patching_rect": [
-            609,
-            321,
-            144,
-            24
-          ],
-          "outlettype": [
-            ""
-          ],
-          "text": "pack 0. 80"
-        }
+          "box": {
+              "id": "fade",
+              "maxclass": "newobj",
+              "numinlets": 2,
+              "numoutlets": 1,
+              "patching_rect": [ 725, 321, 144, 24 ],
+              "outlettype": [ "" ],
+              "text": "pack 0. 80"
+          }
       },
       {
-        "box": {
-          "id": "line",
-          "maxclass": "newobj",
-          "numinlets": 2,
-          "numoutlets": 1,
-          "patching_rect": [
-            609,
-            357,
-            85,
-            24
-          ],
-          "outlettype": [
-            "signal"
-          ],
-          "text": "line~ 0."
-        }
+          "box": {
+              "id": "line",
+              "maxclass": "newobj",
+              "numinlets": 2,
+              "numoutlets": 1,
+              "patching_rect": [ 725, 357, 85, 24 ],
+              "outlettype": [ "signal" ],
+              "text": "line~ 0."
+          }
       },
       {
-        "box": {
-          "id": "performance",
-          "maxclass": "newobj",
-          "numinlets": 0,
-          "numoutlets": 1,
-          "patching_rect": [
-            809,
-            359,
-            165,
-            24
-          ],
-          "outlettype": [
-            "signal"
-          ],
-          "text": "r~ archive_gain_adjust"
-        }
+          "box": {
+              "id": "performance",
+              "maxclass": "newobj",
+              "numinlets": 0,
+              "numoutlets": 1,
+              "patching_rect": [ 930, 357, 165, 24 ],
+              "outlettype": [ "signal" ],
+              "text": "r~ archive_gain_adjust"
+          }
       },
       {
-        "box": {
-          "id": "gain-product",
-          "maxclass": "newobj",
-          "numinlets": 2,
-          "numoutlets": 1,
-          "patching_rect": [
-            609,
-            406,
-            190,
-            24
-          ],
-          "outlettype": [
-            "signal"
-          ],
-          "text": "*~"
-        }
+          "box": {
+              "id": "gain-product",
+              "maxclass": "newobj",
+              "numinlets": 2,
+              "numoutlets": 1,
+              "patching_rect": [ 725, 406, 190, 24 ],
+              "outlettype": [ "signal" ],
+              "text": "*~"
+          }
       },
       {
         "box": {
@@ -632,19 +583,14 @@
         }
       },
       {
-        "box": {
-          "id": "curve-note",
-          "maxclass": "comment",
-          "numinlets": 1,
-          "numoutlets": 0,
-          "patching_rect": [
-            702,
-            443,
-            530,
-            24
-          ],
-          "text": "帯→音量の式。最大 duration / 最小 period で重なりのピークを抑える。"
-        }
+          "box": {
+              "id": "curve-note",
+              "maxclass": "comment",
+              "numinlets": 1,
+              "numoutlets": 0,
+              "patching_rect": [ 702, 443, 530, 24 ],
+              "text": "Overlap compensation: 1 = full, 0 = off. Duration max / period min."
+          }
       },
       {
         "box": {
@@ -928,12 +874,7 @@
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 0,
-          "patching_rect": [
-            1000,
-            240,
-            174,
-            24
-          ],
+          "patching_rect": [1000, 224, 174, 24],
           "text": "s m1_similarity_input",
           "outlettype": []
         }
@@ -952,6 +893,17 @@
           ],
           "text": "散布図は帯の内側でも現在の位置を表示。橙は MuBu の発音通知。"
         }
+      },
+      {
+          "box": {
+              "id": "overlap-compensation",
+              "maxclass": "newobj",
+              "numinlets": 0,
+              "numoutlets": 1,
+              "patching_rect": [ 745, 218, 215, 24 ],
+              "text": "r m1_similarity_overlap_compensation",
+              "outlettype": [ "" ]
+          }
       }
     ],
     "lines": [
@@ -1662,6 +1614,12 @@
             0
           ]
         }
+      },
+      {
+          "patchline": {
+              "source": [ "overlap-compensation", 0 ],
+              "destination": [ "gain-values", 5 ]
+          }
       }
     ],
     "styles": [

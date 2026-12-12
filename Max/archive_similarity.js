@@ -12,6 +12,7 @@ var incomingTable, table;
 var incomingQueryPlot, queryPlot;
 var ready = false;
 var controls = {};
+var restoringSettings = false;
 var hands = {};
 var sentRows = {};
 var grainRequests = {};
@@ -38,7 +39,7 @@ function setReady() {
 
 function enable(n) {
     enabled = n === 1;
-    if (onlineReady) outlet(0, 'enable', enabled ? 1 : 0);
+    if (onlineReady && !restoringSettings) outlet(0, 'enable', enabled ? 1 : 0);
     setReady();
     if (!enabled) status('類似検索・過去音声 オフ');
 }
@@ -51,8 +52,7 @@ function online() {
     }
     onlineReady = true;
     outlet(0, 'reset_take', take, 't_' + takeStart);
-    Object.keys(controls).forEach(function (key) { outlet(0, controls[key]); });
-    outlet(0, 'enable', enabled ? 1 : 0);
+    if (!restoringSettings) sendSettings();
     messnamed('m1_similarity_resend_query', 'query_resend', take);
 }
 
@@ -277,7 +277,29 @@ function anything() {
     if (parameters.indexOf(messagename) !== -1) {
         controls[messagename === 'weight' ? messagename + message[1] : messagename] = message;
     } else if (transient.indexOf(messagename) === -1) return;
-    if (onlineReady) outlet(0, message);
+    if (onlineReady && (!restoringSettings || parameters.indexOf(messagename) === -1)) outlet(0, message);
+}
+
+function settings_begin() { restoringSettings = true; }
+
+function settings_end() {
+    restoringSettings = false;
+    if (onlineReady) sendSettings();
+}
+
+function sendSettings() {
+    var names = ['mode', 'span', 'step', 'count', 'weight0', 'weight1', 'weight2',
+        'weight3', 'weight4', 'weight5', 'weight6'];
+    if (names.every(function (key) { return controls[key]; })) {
+        var values = names.map(function (key) {
+            var message = controls[key];
+            return message[message.length - 1];
+        });
+        outlet(0, ['settings_batch', enabled ? 1 : 0].concat(values));
+    } else {
+        Object.keys(controls).forEach(function (key) { outlet(0, controls[key]); });
+        outlet(0, 'enable', enabled ? 1 : 0);
+    }
 }
 
 function notifydeleted() { readTimeout.cancel(); }

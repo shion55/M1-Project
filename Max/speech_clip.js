@@ -211,19 +211,6 @@ function sendQuery() {
     }
 }
 
-function write_clip(path) {
-    if (!ready || typeof path !== "string") return;
-    const track = playback.gettrack(1, "audio");
-    if (!track) return;
-    try {
-        track.write(path);
-    } catch (error) {
-        post("[speech] Could not save the WAV: " + error.message + "\n");
-    } finally {
-        track.release();
-    }
-}
-
 function notifydeleted() {
     exportTask.cancel();
     sendTask.cancel();
