@@ -1,4 +1,4 @@
-"""Read mono float32 PCM from stdin and print speech spans in source frames."""
+"""Read mono float32 PCM from stdin and print detected spans in source frames."""
 
 import io
 import json
@@ -9,6 +9,28 @@ import numpy as np
 
 from faster_whisper.audio import decode_audio
 from faster_whisper.vad import VadOptions, get_speech_timestamps
+
+
+RMS_THRESHOLD = 10 ** (-45 / 20)  # -45 dBFS for normalized float PCM
+
+
+def detect_audible_span(samples, sample_rate):
+    window_frames = round(sample_rate * 0.01)
+    padding_frames = round(sample_rate * 0.15)
+    first = None
+    last = 0
+    for start in range(0, len(samples), window_frames):
+        end = min(start + window_frames, len(samples))
+        window = samples[start:end]
+        rms = np.sqrt(np.mean(np.square(window)))
+        if rms > RMS_THRESHOLD:
+            if first is None:
+                first = start
+            last = end
+
+    if first is None:
+        return []
+    return [[max(0, first - padding_frames), min(len(samples), last + padding_frames)]]
 
 
 def detect(samples, sample_rate):
@@ -39,7 +61,7 @@ def detect(samples, sample_rate):
             spans[-1][1] = max(spans[-1][1], end)
         else:
             spans.append([start, end])
-    return spans
+    return spans or detect_audible_span(samples, sample_rate)
 
 
 if __name__ == "__main__":

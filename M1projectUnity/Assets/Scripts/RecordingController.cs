@@ -1,6 +1,4 @@
 ﻿using UnityEngine;
-using UnityEngine.UI;
-using DG.Tweening;
 using TMPro;
 public class RecordingController : MonoBehaviour
 {
@@ -9,15 +7,6 @@ public class RecordingController : MonoBehaviour
     [SerializeField] private AppFlowController appFlowController;
     [Header("Panels")]
     [SerializeField] private GameObject recordingPanel;
-    [SerializeField] private GameObject experiencePanel;
-
-    [Header("Recording UI")]
-    [SerializeField] private Image RecProgress;
-    [SerializeField] private GameObject startText;
-    [SerializeField] private GameObject recText;
-    [SerializeField] private GameObject finishedText;
-    [Header("Retry Recording")]
-    [SerializeField] private GameObject retryButton;
     [Header("Recording Settings")]
     [SerializeField, Min(0.1f)]
     private float RecordingDuration = 7f;
@@ -28,26 +17,22 @@ public class RecordingController : MonoBehaviour
     public bool IsRecording { get; private set; }
     public bool IsRecordFinished { get; private set; }
 
-    private Tween recordingTween;
+    private RecordingView view;
+    private double deadline;
 
     internal void ApplyLanguage(M1Copy copy, TMP_FontAsset font)
     {
-        AppFlowController.UpdateText(startText?.GetComponentInChildren<TMP_Text>(true), copy.Record, font);
-        AppFlowController.UpdateText(recText?.GetComponentInChildren<TMP_Text>(true), copy.Recording, font);
-        AppFlowController.UpdateText(finishedText?.GetComponentInChildren<TMP_Text>(true), copy.Next, font);
-        AppFlowController.UpdateText(retryButton?.GetComponentInChildren<TMP_Text>(true), copy.Retry, font);
+        if (view == null)
+        {
+            view = recordingPanel.AddComponent<RecordingView>();
+            view.Build(this,font);
+        }
+        view.Localize(copy, font);
     }
 
     private void Awake()
     {
         RecordingDuration = Mathf.Clamp(PlayerPrefs.GetFloat(DurationPrefKey, RecordingDuration), 3f, 60f);
-        IsRecording = false;
-        IsRecordFinished = false;
-
-        if (RecProgress != null)
-            RecProgress.fillAmount = 0f;
-
-        UpdateRecordingUI();
     }
 
     public bool TrySaveRecordingDuration(float seconds, out string error)
@@ -61,110 +46,63 @@ public class RecordingController : MonoBehaviour
         return true;
     }
 
-    public void ToggleRecording()
+    internal bool StartRecording()
     {
-        if (IsRecording)
-            return;
-
-        if (IsRecordFinished)
-            StartExperience();
-        else
-            StartRecording();
-    }
-
-    public void StartRecording()
-    {
-        if (IsRecording || IsRecordFinished)
-            return;
-
-        if (appFlowController == null ||
-            appFlowController.CurrentConsent ==
-                AppFlowController.ConsentMode.None)
-        {
-            Debug.LogWarning(
-                "[Recording] 同意が選択されていません。", this);
-            return;
-        }
-
-        if (!TrySendRecordCommand(1))
-            return;
-
-        recordingTween?.Kill();
+        if (!isActiveAndEnabled || IsRecording || IsRecordFinished || !view.isActiveAndEnabled ||
+            M1Presentation.Instance.IsTransitioning ||
+            appFlowController.CurrentConsent == AppFlowController.ConsentMode.None ||
+            !TrySendRecordCommand(1)) return false;
 
         IsRecording = true;
-        IsRecordFinished = false;
+        deadline = Time.realtimeSinceStartupAsDouble + RecordingDuration;
+        view.Hold();
+        return true;
+    }
 
-        if (RecProgress != null)
-        {
-            RecProgress.fillAmount = 0f;
-
-            recordingTween = RecProgress
-                .DOFillAmount(1f, RecordingDuration)
-                .SetEase(Ease.Linear)
-                .OnComplete(StopRecording);
-        }
-        else
-        {
-            recordingTween = DOVirtual.DelayedCall(
-                RecordingDuration,
-                StopRecording
-            );
-        }
-
-        UpdateRecordingUI();
+    private void Update()
+    {
+        if (IsRecording && Time.realtimeSinceStartupAsDouble >= deadline) StopRecording();
     }
 
     public void StopRecording()
     {
-        if (!IsRecording)
-            return;
-
-        if (!TrySendRecordCommand(0))
-            return;
-
-        recordingTween?.Kill();
-        recordingTween = null;
-
+        if (!IsRecording) return;
         IsRecording = false;
+        if (!TrySendRecordCommand(0))
+        {
+            view.ResetView();
+            return;
+        }
         IsRecordFinished = true;
-
-        if (RecProgress != null)
-            RecProgress.fillAmount = 1f;
-
-        UpdateRecordingUI();
+        view.Release();
     }
+
+    private void OnApplicationPause(bool paused) { if (paused) StopRecording(); }
+    private void OnApplicationFocus(bool focused) { if (!focused) StopRecording(); }
+    private void OnDisable() { if (IsRecording) ResetRecording(); }
 
     public void ResetRecording()
     {
-        recordingTween?.Kill();
-        recordingTween = null;
-
-        if (IsRecording)
-            TrySendRecordCommand(0);
-
-        IsRecording = false;
-        IsRecordFinished = false;
-
-        if (RecProgress != null)
-            RecProgress.fillAmount = 0f;
-
-        UpdateRecordingUI();
+        if (IsRecording) TrySendRecordCommand(0);
+        IsRecording = IsRecordFinished = false;
+        if (view != null) view.ResetView();
     }
 
     public void RetryRecording()
     {
-        if (IsRecording || !IsRecordFinished)
+        if (IsRecording || !IsRecordFinished || !view.CanChoose)
             return;
 
-        ResetRecording();
+        IsRecordFinished = false;
+        view.Retry();
     }
 
     public void StartExperience()
     {
-        if (IsRecording || !IsRecordFinished)
+        if (IsRecording || !IsRecordFinished || !view.CanChoose)
             return;
 
-        appFlowController.ShowDescription2();
+        view.SendVoice(appFlowController.ShowDescription2);
     }
 
     private bool TrySendRecordCommand(int value)
@@ -187,24 +125,4 @@ public class RecordingController : MonoBehaviour
         return true;
     }
 
-    private void UpdateRecordingUI()
-    {
-        if (startText != null)
-            startText.SetActive(!IsRecording && !IsRecordFinished);
-
-        if (recText != null)
-            recText.SetActive(IsRecording);
-
-        if (finishedText != null)
-            finishedText.SetActive(IsRecordFinished);
-
-        if (retryButton != null)
-            retryButton.SetActive(IsRecordFinished);
-    }
-
-    private void OnDestroy()
-    {
-        recordingTween?.Kill();
-        recordingTween = null;
-    }
 }

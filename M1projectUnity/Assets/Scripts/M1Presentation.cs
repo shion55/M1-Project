@@ -9,6 +9,22 @@ using UnityEngine.UI;
 using UnityEngine.InputSystem;
 #endif
 
+internal static class M1Palette
+{
+    internal static readonly Color Background = new Color32(244,245,242,255);
+    internal static readonly Color Button = new Color32(218,231,237,255);
+    internal static readonly Color ButtonLight = new Color32(237,244,247,255);
+    internal static readonly Color ButtonMid = new Color32(214,229,237,255);
+    internal static readonly Color ButtonShade = new Color32(173,199,213,255);
+    internal static readonly Color Pressed = new Color32(186,207,217,255);
+    internal static readonly Color Light = new Color32(233,240,243,255);
+    internal static readonly Color Middle = new Color32(200,222,231,255);
+    internal static readonly Color Shadow = new Color32(143,175,190,255);
+    internal static readonly Color Ink = new Color32(57,78,92,255);
+    internal static readonly Color Note = new Color32(99,123,137,255);
+    internal static readonly Color Word = new Color32(130,157,170,255);
+}
+
 public class M1Presentation : MonoBehaviour
 {
     public static M1Presentation Instance { get; private set; }
@@ -179,7 +195,7 @@ public class M1Presentation : MonoBehaviour
         rt.anchoredPosition = local;
         var image = go.GetComponent<Image>();
         image.sprite = MakeRingSprite();
-        image.color = new Color(0.16f, 0.49f, 0.47f, 0.85f);
+        image.color = M1Palette.Word;
         image.raycastTarget = false;
         var group = go.AddComponent<CanvasGroup>();
         group.alpha = 1f;
@@ -214,11 +230,12 @@ public class M1Presentation : MonoBehaviour
     public static GameObject CreateNarrativePanel(Transform parent, string name, TMP_FontAsset font,
         IReadOnlyList<string> lines, Action<Transform> buildButtons)
     {
-        var panel = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(NarrativePage));
+        var panel = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+        panel.SetActive(false);
         panel.transform.SetParent(parent, false);
         Stretch(panel.GetComponent<RectTransform>());
         var bg = panel.GetComponent<Image>();
-        bg.color = new Color32(248, 247, 242, 255);
+        bg.color = M1Palette.Background;
 
         var content = new GameObject("Content", typeof(RectTransform), typeof(VerticalLayoutGroup));
         content.transform.SetParent(panel.transform, false);
@@ -233,22 +250,25 @@ public class M1Presentation : MonoBehaviour
         layout.childControlWidth = true;
         layout.childForceExpandHeight = false;
 
-        var page = panel.GetComponent<NarrativePage>();
+        var sizing = panel.AddComponent<NarrativePage>();
         foreach (string line in lines)
         {
-            var textGo = new GameObject("Line", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI), typeof(CanvasGroup), typeof(LayoutElement));
+            var textGo = new GameObject("Line", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI), typeof(LayoutElement));
             textGo.transform.SetParent(content.transform, false);
             var text = textGo.GetComponent<TextMeshProUGUI>();
             text.text = line;
             text.font = font;
-            text.color = new Color32(30, 47, 47, 255);
+            text.color = M1Palette.Ink;
             text.alignment = TextAlignmentOptions.Center;
             text.textWrappingMode = TextWrappingModes.NoWrap;
             text.raycastTarget = false;
-            page.Lines.Add(text);
+            text.enableAutoSizing = true;
+            sizing.Labels.Add((text,1f));
+            text.fontSizeMin = 32;
+            text.GetComponent<LayoutElement>().preferredHeight = 114;
         }
 
-        var buttons = new GameObject("Buttons", typeof(RectTransform), typeof(HorizontalLayoutGroup), typeof(CanvasGroup));
+        var buttons = new GameObject("Buttons", typeof(RectTransform), typeof(HorizontalLayoutGroup));
         buttons.transform.SetParent(panel.transform, false);
         var buttonRect = buttons.GetComponent<RectTransform>();
         buttonRect.anchorMin = new Vector2(.08f, .02f);
@@ -261,11 +281,116 @@ public class M1Presentation : MonoBehaviour
         row.childControlHeight = true;
         row.childForceExpandWidth = false;
         row.childForceExpandHeight = false;
-        page.Actions = buttons.GetComponent<CanvasGroup>();
         buildButtons(buttons.transform);
 
-        panel.SetActive(false);
         return panel;
+    }
+
+    internal static GameObject ConsentPage(Transform parent, TMP_FontAsset font, M1Copy copy,
+        AppFlowController flow)
+    {
+        var page = FullRect("VoicePolicyPanel",parent);
+        page.gameObject.SetActive(false);
+        page.gameObject.AddComponent<Image>().color = M1Palette.Background;
+        var sizing = page.gameObject.AddComponent<NarrativePage>();
+        void Line(int index, float y, float height, float scale)
+        {
+            var rect = VoiceIllustration.Rect(page,"Line",.5f,y,0,0);
+            rect.anchorMin = new Vector2(.045f,y-height/2);
+            rect.anchorMax = new Vector2(.955f,y+height/2);
+            var text = rect.gameObject.AddComponent<TextMeshProUGUI>();
+            text.font = font;
+            text.text = copy.Consent[index];
+            text.alignment = TextAlignmentOptions.Center;
+            text.color = index >= 3 ? M1Palette.Note : M1Palette.Ink;
+            text.enableAutoSizing = true;
+            sizing.Labels.Add((text,scale));
+            text.fontSizeMin = 28;
+            text.textWrappingMode = TextWrappingModes.NoWrap;
+            text.raycastTarget = false;
+        }
+        Line(0,.926f,.088f,.62f);
+        VoiceIllustration.AddVoices(page);
+        Line(1,.607f,.094f,.79f);
+        Line(2,.521f,.073f,.52f);
+        var row = VoiceIllustration.Rect(page,"Choices",.5f,.345f,0,ChoiceDiameter);
+        row.anchorMin = new Vector2(.1f,.345f);
+        row.anchorMax = new Vector2(.9f,.345f);
+        var layout = row.gameObject.AddComponent<HorizontalLayoutGroup>();
+        layout.childAlignment = TextAnchor.MiddleCenter;
+        layout.childControlWidth = layout.childControlHeight = true;
+        layout.childForceExpandWidth = layout.childForceExpandHeight = false;
+        layout.spacing = 164;
+        Choice(row,copy.NoSave,font,flow.PlayWithoutSaving);
+        Choice(row,copy.Save,font,flow.PlayWithSaving);
+        Line(3,.184f,.056f,.46f);
+        Line(4,.13f,.052f,.42f);
+        var cancel = Choice(page,copy.Back,font,flow.CancelExperience,true);
+        var rt = (RectTransform)cancel.transform;
+        rt.anchorMin = rt.anchorMax = new Vector2(.5f,.052f);
+        rt.sizeDelta = new Vector2(448,90);
+        return page.gameObject;
+    }
+
+    internal const float ChoiceDiameter = 264;
+
+    internal static void Tint(Button button, Color normal)
+    {
+        button.transition = Selectable.Transition.ColorTint;
+        button.image.color = Color.white;
+        var colors = button.colors;
+        colors.normalColor = colors.highlightedColor = colors.selectedColor = colors.disabledColor = normal;
+        colors.pressedColor = M1Palette.Pressed;
+        colors.fadeDuration = .13f;
+        button.colors = colors;
+    }
+
+    internal static void StyleAction(Button button)
+    {
+        var text = button.GetComponentInChildren<TMP_Text>(true);
+        button.transition = Selectable.Transition.None;
+        button.image.sprite = null;
+        button.image.type = Image.Type.Simple;
+        button.image.color = Color.white;
+        button.image.canvasRenderer.SetColor(Color.white);
+        MatteButton.Attach(button.image,text,button);
+        text.color = M1Palette.Ink;
+        text.alignment = TextAlignmentOptions.Center;
+        text.enableAutoSizing = true;
+        float width = ((RectTransform)button.transform).sizeDelta.x;
+        text.fontSizeMin = 32;
+        text.fontSizeMax = width*.19f;
+        text.textWrappingMode = TextWrappingModes.NoWrap;
+        text.margin = new Vector4(width*.105f,0,width*.105f,0);
+    }
+
+    internal static Button Choice(Transform parent, string caption, TMP_FontAsset font,
+        UnityEngine.Events.UnityAction action, bool secondary = false)
+    {
+        var go = new GameObject(caption, typeof(RectTransform), typeof(Image), typeof(Button), typeof(LayoutElement));
+        go.transform.SetParent(parent, false);
+        var layout = go.GetComponent<LayoutElement>();
+        layout.preferredWidth = layout.preferredHeight = ChoiceDiameter;
+        var label = StyleButton((RectTransform)go.transform, caption, font, 54, secondary);
+        label.enableAutoSizing = true;
+        label.fontSizeMin = 32;
+        label.fontSizeMax = secondary ? 40 : 56;
+        label.textWrappingMode = TextWrappingModes.NoWrap;
+        label.margin = new Vector4(20, 0, 20, 0);
+        var button = go.GetComponent<Button>();
+        if (secondary)
+        {
+            Tint(button,Color.clear);
+            label.color = M1Palette.Note;
+        }
+        else
+        {
+            StyleAction(button);
+            label.fontSizeMax = 48;
+            label.margin = new Vector4(24,0,24,0);
+        }
+        button.onClick.AddListener(action);
+        return button;
     }
 
     internal static Button AddNarrativeButton(Transform parent, Button original, string caption = null,
@@ -279,6 +404,7 @@ public class M1Presentation : MonoBehaviour
         layout.preferredHeight = diameter;
 
         var button = Instantiate(original, slot.transform, false);
+        StyleAction(button);
         var rect = (RectTransform)button.transform;
         rect.anchorMin = rect.anchorMax = new Vector2(.5f, .5f);
         rect.anchoredPosition = Vector2.zero;
@@ -309,11 +435,11 @@ public class M1Presentation : MonoBehaviour
         if (rect == null || !rect.TryGetComponent<Image>(out var image)) return null;
         image.sprite = RoundedButtonSprite();
         image.type = Image.Type.Sliced;
-        image.color = secondary ? new Color32(224, 234, 229, 255) : new Color32(36, 78, 75, 255);
+
         if (rect.TryGetComponent<Button>(out var button))
         {
             button.targetGraphic = image;
-            button.transition = Selectable.Transition.ColorTint;
+            Tint(button,secondary ? M1Palette.Light : M1Palette.Button);
         }
         foreach (Transform child in rect) child.gameObject.SetActive(false);
 
@@ -324,7 +450,7 @@ public class M1Presentation : MonoBehaviour
         text.text = label;
         text.font = font;
         text.fontSize = fontSize;
-        text.color = secondary ? new Color32(30, 47, 47, 255) : Color.white;
+        text.color = M1Palette.Ink;
         text.alignment = TextAlignmentOptions.Center;
         text.raycastTarget = false;
         return text;
@@ -332,7 +458,7 @@ public class M1Presentation : MonoBehaviour
 
     private static Sprite buttonSprite;
 
-    private static Sprite RoundedButtonSprite()
+    internal static Sprite RoundedButtonSprite()
     {
         if (buttonSprite != null) return buttonSprite;
         const int size = 64;
@@ -371,35 +497,14 @@ public class M1Presentation : MonoBehaviour
     }
 }
 
-public class NarrativePage : MonoBehaviour
-{
-    public readonly List<TMP_Text> Lines = new List<TMP_Text>();
-    public CanvasGroup Actions;
-    private Sequence sequence;
 
+// The transition fades the entire page. Reapply the reading preference on each visit.
+public sealed class NarrativePage : MonoBehaviour
+{
+    internal readonly List<(TMP_Text text, float scale)> Labels = new();
     private void OnEnable()
     {
-        sequence?.Kill();
-        int textSize = M1Presentation.TextSize;
-        float interval = M1Presentation.LineInterval;
-        foreach (var line in Lines)
-        {
-            line.enableAutoSizing = true;
-            line.fontSizeMin = 44f;
-            line.fontSizeMax = textSize;
-            line.GetComponent<LayoutElement>().preferredHeight = 114f;
-            line.GetComponent<CanvasGroup>().alpha = 0f;
-        }
-        if (Actions != null) { Actions.alpha = 0f; Actions.interactable = false; Actions.blocksRaycasts = false; }
-        sequence = DOTween.Sequence().SetUpdate(true).SetDelay(M1Presentation.FadeSeconds + .04f);
-        for (int i = 0; i < Lines.Count; i++)
-            sequence.Insert(i * interval, Lines[i].GetComponent<CanvasGroup>().DOFade(1f, .45f));
-        if (Actions != null)
-        {
-            sequence.AppendInterval(.18f).Append(Actions.DOFade(1f, .32f));
-            sequence.OnComplete(() => { Actions.interactable = true; Actions.blocksRaycasts = true; });
-        }
+        int size = M1Presentation.TextSize;
+        foreach (var (text,scale) in Labels) text.fontSizeMax = size*scale;
     }
-
-    private void OnDisable() => sequence?.Kill();
 }

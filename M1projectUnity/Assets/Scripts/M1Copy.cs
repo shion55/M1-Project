@@ -4,35 +4,37 @@ internal sealed class M1Copy
 {
     public string[] Intro { get; }
     public string[] Consent { get; }
-    public string[] RecordingGuide { get; }
+    public string[] Words { get; }
     public string Operation { get; }
     public string Start { get; }
     public string Next { get; }
     public string Back { get; }
     public string NoSave { get; }
-    public string NoSaveNote { get; }
+    public string Instrument { get; }
     public string Save { get; }
-    public string ToRecord { get; }
+    public string Prompt { get; }
+    public string RecordLabel { get; }
     public string Record { get; }
     public string Recording { get; }
     public string Retry { get; }
     public string End { get; }
 
-    private M1Copy(string[] intro, string[] consent, string[] recordingGuide, string operation,
-        string start, string next, string back, string noSave, string noSaveNote, string save,
-        string toRecord, string record, string recording, string retry, string end)
+    private M1Copy(string[] intro, string[] consent, string[] words, string operation,
+        string start, string next, string back, string noSave, string instrument, string save,
+        string prompt, string recordLabel, string record, string recording, string retry, string end)
     {
         Intro = intro;
         Consent = consent;
-        RecordingGuide = recordingGuide;
+        Words = words;
         Operation = operation;
         Start = start;
         Next = next;
         Back = back;
         NoSave = noSave;
-        NoSaveNote = noSaveNote;
+        Instrument = instrument;
         Save = save;
-        ToRecord = toRecord;
+        Prompt = prompt;
+        RecordLabel = recordLabel;
         Record = record;
         Recording = recording;
         Retry = retry;
@@ -44,25 +46,25 @@ internal sealed class M1Copy
     private static readonly M1Copy[] Versions =
     {
         new M1Copy(
-            new[] { "この作品は、録音したあなたの声を", "両手を使って操作しながら", "再び<color=#246A62><b>「聞く」</b></color>ための", "試みです" },
-            new[] { "録音は断片となって", "作品に蓄積されていきます", "まず、あなたの声をどのように扱うか", "決めてください" },
-            new[] { "ゲージが一周するまで", "声を出してみてください", "好きな歌の一節を歌っても", "今思っていることを話しても", "大丈夫です" },
-            "スピーカーの円の中央に立ち、\nゆっくりと手を伸ばしてみてください。\n手の先に聞こえる声に耳を澄ませながら、\n自由に腕を動かしてみましょう。",
-            "はじめる", "次へ", "もどる", "体験のみ", "（声を残さない）", "残す",
-            "録音へ", "録音開始", "録音中", "もう一度\n録音", "おわる"),
+            new[] { "ひとつの言葉を声にして、", "空間へ送り出します。", "両手を動かしながら、", "あなたの<color=#476B80><b>声</b></color>を探してみましょう。" },
+            new[] { "この作品には、これまでに訪れた人たちの声が残されています。", "あなたの声も、この作品に残しますか？", "残された声は、これから訪れる人たちの体験の一部になります。", "残さない場合も、同じように体験できます。", "その場合も、体験のために一時的に録音します。" },
+            "ひかり 水 風 石 雲 雨 土 空 海 音 影 ゆれる ひらく とける めぐる ふれる いま あした むこう とおく ここ ふわり さらさら ぬくもり".Split(' '),
+            "スピーカーの円の中央に立ち、\nゆっくりと両手を伸ばしてみてください。\n\n手の高さや向きを変えながら、\nあなたの声を探してみましょう。",
+            "はじめる", "次へ", "体験をやめる", "残さない", "そばにある楽器を鳴らしてもかまいません。", "残す",
+            "思い浮かんだ言葉をひとつ、\n声にしてみてください。", "録音", "ボタンを長押しして録音", "指を離すと録音終了", "もう一度", "おわる"),
         new M1Copy(
-            new[] { "This work invites you to", "<color=#246A62><b>listen</b></color> to your recorded voice again", "and reshape what you hear", "by moving both hands." },
-            new[] { "Saved recordings become fragments", "that accumulate in the artwork.", "First, choose what happens", "to your voice after the experience." },
-            new[] { "Use your voice until the ring fills.", "You can sing a line from a song", "or say whatever is on your mind.", "Either is fine." },
-            "Stand in the center of the speaker circle.\nSlowly reach out with one hand.\nListen closely to the voice near your fingertips,\nand move your arms freely.",
-            "Start", "Next", "Back", "Experience only", "Voice not saved", "Save my\nvoice",
-            "To\nrecording", "Record", "Recording…", "Record\nagain", "Finish"),
+            new[] { "Speak a single word.", "Let your voice float into the space.", "Move both hands to find", "your <color=#476B80><b>voice</b></color> again." },
+            new[] { "This work holds the voices of people who came before you.", "Would you like to leave your voice here too?", "Your saved voice will be part of what future visitors hear.", "You can have the same experience without saving your voice.", "We’ll still record it temporarily for your experience." },
+            "light water wind stone cloud rain earth sky ocean sound shadow sway open melt circle touch now tomorrow beyond far here softly rustle warmth".Split(' '),
+            "Stand in the center of the speaker circle.\nSlowly reach out with both hands.\n\nTry different heights and directions\nas you search for your voice.",
+            "Start", "Next", "End experience", "Don’t save", "You can also play an instrument nearby.", "Save",
+            "Think of a word\nand say it out loud.", "Record", "Press and hold to record", "Release to stop recording", "Try again", "Finish"),
         new M1Copy(
-            new[] { "这件作品邀请你用双手", "操控自己录下的声音，", "再次<color=#246A62><b>「聆听」</b></color>自己的声音。" },
-            new[] { "保存的录音会化为声音片段，", "逐渐积累在这件作品中。", "请先选择如何处理", "你录下的声音。" },
-            new[] { "请持续发声，直到进度环走完一圈。", "你可以唱一小段喜欢的歌，", "也可以说说你此刻在想什么。", "都可以。" },
-            "请站在扬声器围成的圆圈中央，\n慢慢伸出一只手。\n仔细聆听从指尖附近传来的声音，\n自由地摆动手臂吧。",
-            "开始", "下一步", "返回", "仅体验", "（不保存声音）", "保存声音",
-            "前往录音", "开始录音", "录音中", "重新录音", "结束")
+            new[] { "说出一个词，", "让声音飘向四周。", "轻轻移动双手，", "寻找自己的<color=#476B80><b>声音</b></color>。" },
+            new[] { "这件作品保留了以往来访者的声音。", "你也愿意把自己的声音留在作品里吗？", "留下的声音将成为后来者体验的一部分。", "即使不保留声音，你也能获得同样的体验。", "即使选择不保留，我们也会为本次体验临时录音。" },
+            "光 水 风 石头 云 雨 泥土 天空 海 声音 影子 摇曳 绽开 融化 循环 触摸 此刻 明天 彼岸 远方 这里 轻轻 沙沙 温暖".Split(' '),
+            "请站在扬声器围成的圆圈中央，\n慢慢伸出双手。\n\n试着改变双手的高度和方向，\n寻找自己的声音。",
+            "开始", "下一步", "结束体验", "不保留", "也可以演奏身边的乐器。", "保留",
+            "想一个词，\n试着把它说出来。", "录音", "长按按钮录音", "松手结束录音", "再来一次", "结束")
     };
 }

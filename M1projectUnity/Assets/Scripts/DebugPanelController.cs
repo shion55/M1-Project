@@ -39,7 +39,7 @@ public class DebugPanelController : MonoBehaviour
     {
         if (debugPanel == null || portInput == null) return;
         if (debugPanel.TryGetComponent<Image>(out var background))
-            background.color = new Color32(248, 247, 242, 255);
+            background.color = M1Palette.Background;
         AddSettingsLabel("Maxへの接続", -405f, 350f, 44f);
         AddSettingsLabel("表示・録音", 405f, 350f, 44f);
         PlaceInput(ipInput, -365f, 220f, 360f);
@@ -109,7 +109,7 @@ public class DebugPanelController : MonoBehaviour
         var label = go.GetComponent<TextMeshProUGUI>();
         label.text = labelText;
         label.fontSize = fontSize;
-        label.color = new Color32(30, 47, 47, 255);
+        label.color = M1Palette.Ink;
         label.alignment = TextAlignmentOptions.Left;
         label.textWrappingMode = TextWrappingModes.NoWrap;
         label.raycastTarget = false;

@@ -22,7 +22,6 @@ public class AppFlowController : MonoBehaviour
     [SerializeField] private ExperienceController experienceController;
     private GameObject workIntroPanel;
     private GameObject consentNarrativePanel;
-    private GameObject recordingGuidePanel;
     private M1Presentation presentation;
     private GameObject currentPanel;
     private TMP_FontAsset runtimeFont;
@@ -72,6 +71,9 @@ public class AppFlowController : MonoBehaviour
     {
         Canvas canvas = mainMenuPanel.GetComponentInParent<Canvas>(true);
         presentation = M1Presentation.Ensure(canvas);
+        var background = mainMenuPanel.transform.parent.GetComponent<Image>();
+        background.sprite = null;
+        background.color = M1Palette.Background;
         runtimeFont = japaneseFont != null
             ? TMP_FontAsset.CreateFontAsset(japaneseFont)
             : mainMenuPanel.GetComponentInChildren<TMP_Text>(true)?.font;
@@ -127,60 +129,27 @@ public class AppFlowController : MonoBehaviour
         for (int i = 0; i < languageButtons.Length; i++)
         {
             bool selected = i == (int)choice;
-            languageButtons[i].image.color = selected ? new Color32(36, 78, 75, 255) : new Color32(224, 234, 229, 255);
+            M1Presentation.Tint(languageButtons[i],selected ? M1Palette.Shadow : M1Palette.Button);
             languageButtons[i].GetComponentInChildren<TMP_Text>(true).color =
-                selected ? Color.white : new Color32(30, 47, 47, 255);
+                M1Palette.Ink;
         }
 
         if (workIntroPanel != null) Destroy(workIntroPanel);
         if (consentNarrativePanel != null) Destroy(consentNarrativePanel);
-        if (recordingGuidePanel != null) Destroy(recordingGuidePanel);
         Transform pageParent = mainMenuPanel.transform.parent;
         var roundButton = mainMenuPanel.transform.Find("StartButton").GetComponent<Button>();
         workIntroPanel = M1Presentation.CreateNarrativePanel(pageParent, "WorkIntroductionPanel", font, copy.Intro,
             buttons => M1Presentation.AddNarrativeButton(buttons, roundButton, copy.Next, font, ShowConsentIntroduction));
-        consentNarrativePanel = M1Presentation.CreateNarrativePanel(pageParent, "VoicePolicyPanel", font, copy.Consent,
-            buttons =>
-            {
-                var back = archivedConsentPanel.transform.Find("CancelButton").GetComponent<Button>();
-                var noSave = archivedConsentPanel.transform.Find("Play_NoSaveButton").GetComponent<Button>();
-                var save = archivedConsentPanel.transform.Find("Play_SaveButton").GetComponent<Button>();
-                M1Presentation.AddNarrativeButton(buttons, back, copy.Back, font);
-                var noSaveButton = M1Presentation.AddNarrativeButton(buttons, noSave);
-                foreach (var label in noSaveButton.GetComponentsInChildren<TMP_Text>(true))
-                {
-                    bool isNote = label.text.Contains("残さない");
-                    UpdateText(label, isNote ? copy.NoSaveNote : copy.NoSave, font);
-                    if (isNote)
-                    {
-                        Vector2 position = label.rectTransform.anchoredPosition;
-                        position.y = -44f;
-                        label.rectTransform.anchoredPosition = position;
-                    }
-                    if (choice == M1Language.English)
-                    {
-                        label.textWrappingMode = TextWrappingModes.NoWrap;
-                        label.enableAutoSizing = true;
-                        label.fontSizeMax = label.fontSize;
-                        label.fontSizeMin = 28f;
-                    }
-                }
-                M1Presentation.AddNarrativeButton(buttons, save, copy.Save, font);
-            });
-        recordingGuidePanel = M1Presentation.CreateNarrativePanel(pageParent, "RecordingGuidePanel", font, copy.RecordingGuide,
-            buttons => M1Presentation.AddNarrativeButton(buttons, roundButton, copy.ToRecord, font, StartRecording));
+        consentNarrativePanel = M1Presentation.ConsentPage(pageParent,font,copy,this);
+        M1Presentation.StyleAction(roundButton);
+        M1Presentation.StyleAction(descriptionPanel2.transform.Find("NextButton").GetComponent<Button>());
+        M1Presentation.StyleAction(experiencePanel.transform.Find("EndButton").GetComponent<Button>());
 
         UpdateText(roundButton.GetComponentInChildren<TMP_Text>(true), copy.Start, font);
         UpdateText(descriptionPanel2.transform.Find("NextButton")?.GetComponentInChildren<TMP_Text>(true), copy.Start, font);
         var operation = descriptionPanel2.transform.Find("ExDescPanel")?.GetComponentInChildren<TMP_Text>(true);
         UpdateText(operation, copy.Operation, font);
-        if (operation != null)
-        {
-            operation.enableAutoSizing = choice == M1Language.English;
-            operation.fontSizeMax = 82f;
-            operation.fontSizeMin = 52f;
-            operation.fontSize = 82f;
-        }
+        VoiceIllustration.ConfigureGuide(descriptionPanel2.transform, operation);
         UpdateText(experiencePanel.transform.Find("EndButton")?.GetComponentInChildren<TMP_Text>(true), copy.End, font);
         recordingController?.ApplyLanguage(copy, font);
         presentation.KeepHiddenTargetAbovePages();
@@ -202,7 +171,6 @@ public class AppFlowController : MonoBehaviour
         experiencePanel.SetActive(page == Page.Experience);
         if (workIntroPanel != null) workIntroPanel.SetActive(false);
         if (consentNarrativePanel != null) consentNarrativePanel.SetActive(false);
-        if (recordingGuidePanel != null) recordingGuidePanel.SetActive(false);
         currentPanel = page switch
         {
             Page.MainMenu => mainMenuPanel,
@@ -282,7 +250,7 @@ public class AppFlowController : MonoBehaviour
 
         CurrentConsent = mode;
         SendConsent(mode);
-        ChangePage(() => SetExclusive(recordingGuidePanel));
+        StartRecording();
     }
     public void ShowDescription2()
     {
