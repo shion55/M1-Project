@@ -794,7 +794,7 @@
                     "cursor_noringoffset": 0,
                     "cursor_numextracursors": 0,
                     "cursor_outputdata": 0,
-                    "cursor_position": [ 0.0, 0.115044247787611 ],
+                    "cursor_position": [ -318.7296438554622, -0.7964601769911503 ],
                     "cursor_shape": "bar",
                     "cursor_size": 3.0,
                     "cursor_sizeunit": 0,
@@ -806,7 +806,7 @@
                     "cursor_symbolwidth": 3.0,
                     "cursor_visible": 1,
                     "dirtypatcher": 1,
-                    "domain_bounds": [ -1460.0607788842854, 8175.255402784547 ],
+                    "domain_bounds": [ -239544.89217773336, 130090.19500464841 ],
                     "domainruler_bgcolor": [ 0.235, 0.235, 0.235, 1.0 ],
                     "domainruler_bgcolordefault": 0,
                     "domainruler_fgcolor": [ 0.337254901960784, 0.337254901960784, 0.337254901960784, 1.0 ],
@@ -10909,7 +10909,7 @@
                     "patching_rect": [ 2730.0, 372.0, 375.0, 24.0 ],
                     "presentation": 1,
                     "presentation_rect": [ 1432.0, 190.0, 375.0, 24.0 ],
-                    "text": "7 本 / 993 断片　候補表 92 行"
+                    "text": "216 本 / 4975 断片　候補表 2 行"
                 }
             },
             {
@@ -11809,7 +11809,7 @@
                     "presentation": 1,
                     "presentation_rect": [ 34.0, 627.0, 230.0, 24.0 ],
                     "style": "M1_Base",
-                    "text": "Loaded local.json"
+                    "text": "Saved local.json"
                 }
             },
             {
