@@ -3,14 +3,15 @@
         "fileversion": 1,
         "appversion": {
             "major": 9,
-            "minor": 1,
-            "revision": 4,
+            "minor": 0,
+            "revision": 8,
             "architecture": "x64",
             "modernui": 1
         },
         "classnamespace": "box",
-        "rect": [ 34.0, 77.0, 1437.0, 844.0 ],
+        "rect": [ 134.0, 134.0, 1437.0, 844.0 ],
         "openinpresentation": 1,
+        "gridsize": [ 15.0, 15.0 ],
         "style": "M1_Base",
         "boxes": [
             {
@@ -197,13 +198,14 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
-                            "revision": 4,
+                            "minor": 0,
+                            "revision": 8,
                             "architecture": "x64",
                             "modernui": 1
                         },
                         "classnamespace": "box",
                         "rect": [ 80.0, 100.0, 1000.0, 450.0 ],
+                        "gridsize": [ 15.0, 15.0 ],
                         "boxes": [
                             {
                                 "box": {
@@ -781,6 +783,7 @@
                     "cursor_circlewidth": 3.0,
                     "cursor_color": [ 1.0, 0.0, 0.0, 1.0 ],
                     "cursor_crossheight": -1.0,
+                    "cursor_crosssizeunit": 0,
                     "cursor_crosswidth": -1.0,
                     "cursor_followmouse": 0,
                     "cursor_label": "",
@@ -803,10 +806,11 @@
                     "cursor_symbolfillcolor": [ 1.0, 0.0, 0.0, 1.0 ],
                     "cursor_symbolfilled": 1,
                     "cursor_symbolheight": 3.0,
+                    "cursor_symbolsizeunit": 0,
                     "cursor_symbolwidth": 3.0,
                     "cursor_visible": 1,
                     "dirtypatcher": 1,
-                    "domain_bounds": [ -799.2718755767401, 9843.694305628422 ],
+                    "domain_bounds": [ 0.0, 1.0 ],
                     "domainruler_bgcolor": [ 0.235, 0.235, 0.235, 1.0 ],
                     "domainruler_bgcolordefault": 0,
                     "domainruler_fgcolor": [ 0.337254901960784, 0.337254901960784, 0.337254901960784, 1.0 ],
@@ -859,10 +863,11 @@
                     "rangeruler_size": 30,
                     "rangeruler_visible": 1,
                     "refreshrate": 120.0,
-                    "region_color": [ 1.0, 0.6470588445663452, 0.0, 1.0 ],
+                    "region_color": [ 1.0, 0.647058844566345, 0.0, 1.0 ],
                     "region_visible": 1,
                     "resamplefiles": 0,
                     "ringmaster": -1,
+                    "scrollabledomain": 0,
                     "snaprate": 1000.0,
                     "splitbars_color": [ 0.235, 0.235, 0.235, 1.0 ],
                     "splitbars_size": 2,
@@ -1094,7 +1099,7 @@
             },
             {
                 "box": {
-                    "id": "perf-record",
+                    "id": "interaction-record-toggle",
                     "maxclass": "toggle",
                     "numinlets": 1,
                     "numoutlets": 1,
@@ -1107,7 +1112,7 @@
             },
             {
                 "box": {
-                    "id": "perf-record-label",
+                    "id": "interaction-record-label",
                     "maxclass": "comment",
                     "numinlets": 1,
                     "numoutlets": 0,
@@ -1308,13 +1313,14 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
-                            "revision": 4,
+                            "minor": 0,
+                            "revision": 8,
                             "architecture": "x64",
                             "modernui": 1
                         },
                         "classnamespace": "box",
                         "rect": [ 134.0, 84.0, 893.0, 830.0 ],
+                        "gridsize": [ 15.0, 15.0 ],
                         "style": "M1_Base",
                         "visible": 1,
                         "boxes": [
@@ -1453,13 +1459,14 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 1,
-                                            "revision": 4,
+                                            "minor": 0,
+                                            "revision": 8,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
                                         "rect": [ 80.0, 100.0, 280.0, 220.0 ],
+                                        "gridsize": [ 15.0, 15.0 ],
                                         "boxes": [
                                             {
                                                 "box": {
@@ -1607,13 +1614,14 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 1,
-                                            "revision": 4,
+                                            "minor": 0,
+                                            "revision": 8,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
                                         "rect": [ 80.0, 100.0, 280.0, 220.0 ],
+                                        "gridsize": [ 15.0, 15.0 ],
                                         "boxes": [
                                             {
                                                 "box": {
@@ -1904,13 +1912,14 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 1,
-                                            "revision": 4,
+                                            "minor": 0,
+                                            "revision": 8,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
                                         "rect": [ 80.0, 100.0, 280.0, 220.0 ],
+                                        "gridsize": [ 15.0, 15.0 ],
                                         "boxes": [
                                             {
                                                 "box": {
@@ -2058,13 +2067,14 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 1,
-                                            "revision": 4,
+                                            "minor": 0,
+                                            "revision": 8,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
                                         "rect": [ 80.0, 100.0, 280.0, 220.0 ],
+                                        "gridsize": [ 15.0, 15.0 ],
                                         "boxes": [
                                             {
                                                 "box": {
@@ -2355,13 +2365,14 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 1,
-                                            "revision": 4,
+                                            "minor": 0,
+                                            "revision": 8,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
                                         "rect": [ 80.0, 100.0, 280.0, 220.0 ],
+                                        "gridsize": [ 15.0, 15.0 ],
                                         "boxes": [
                                             {
                                                 "box": {
@@ -2509,13 +2520,14 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 1,
-                                            "revision": 4,
+                                            "minor": 0,
+                                            "revision": 8,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
                                         "rect": [ 80.0, 100.0, 280.0, 220.0 ],
+                                        "gridsize": [ 15.0, 15.0 ],
                                         "boxes": [
                                             {
                                                 "box": {
@@ -3281,13 +3293,14 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
-                            "revision": 4,
+                            "minor": 0,
+                            "revision": 8,
                             "architecture": "x64",
                             "modernui": 1
                         },
                         "classnamespace": "box",
                         "rect": [ 1118.0, 152.0, 440.0, 260.0 ],
+                        "gridsize": [ 15.0, 15.0 ],
                         "style": "M1_Base",
                         "boxes": [
                             {
@@ -3580,13 +3593,14 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
-                            "revision": 4,
+                            "minor": 0,
+                            "revision": 8,
                             "architecture": "x64",
                             "modernui": 1
                         },
                         "classnamespace": "box",
                         "rect": [ 130.0, 134.0, 540.0, 390.0 ],
+                        "gridsize": [ 15.0, 15.0 ],
                         "style": "M1_Base",
                         "boxes": [
                             {
@@ -3754,13 +3768,14 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
-                            "revision": 4,
+                            "minor": 0,
+                            "revision": 8,
                             "architecture": "x64",
                             "modernui": 1
                         },
                         "classnamespace": "box",
                         "rect": [ 134.0, 134.0, 735.0, 375.0 ],
+                        "gridsize": [ 15.0, 15.0 ],
                         "style": "M1_Base",
                         "boxes": [
                             {
@@ -3873,6 +3888,8 @@
                                     "saved_object_attributes": {
                                         "autostart": 1,
                                         "defer": 1,
+                                        "node_bin_path": "",
+                                        "npm_bin_path": "",
                                         "watch": 0
                                     },
                                     "text": "node.script speech_vad_node.js @autostart 1 @defer 1",
@@ -4018,13 +4035,14 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
-                            "revision": 4,
+                            "minor": 0,
+                            "revision": 8,
                             "architecture": "x64",
                             "modernui": 1
                         },
                         "classnamespace": "box",
                         "rect": [ 134.0, 134.0, 682.0, 836.0 ],
+                        "gridsize": [ 15.0, 15.0 ],
                         "boxes": [
                             {
                                 "box": {
@@ -4049,13 +4067,14 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 1,
-                                            "revision": 4,
+                                            "minor": 0,
+                                            "revision": 8,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
                                         "rect": [ 787.0, 84.0, 682.0, 836.0 ],
+                                        "gridsize": [ 15.0, 15.0 ],
                                         "boxes": [
                                             {
                                                 "box": {
@@ -4387,13 +4406,14 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
-                            "revision": 4,
+                            "minor": 0,
+                            "revision": 8,
                             "architecture": "x64",
                             "modernui": 1
                         },
                         "classnamespace": "box",
                         "rect": [ -434.0, 199.0, 1852.0, 921.0 ],
+                        "gridsize": [ 15.0, 15.0 ],
                         "style": "M1_Base",
                         "boxes": [
                             {
@@ -5687,13 +5707,14 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
-                            "revision": 4,
+                            "minor": 0,
+                            "revision": 8,
                             "architecture": "x64",
                             "modernui": 1
                         },
                         "classnamespace": "box",
                         "rect": [ 45.0, 85.0, 1270.0, 620.0 ],
+                        "gridsize": [ 15.0, 15.0 ],
                         "boxes": [
                             {
                                 "box": {
@@ -5725,7 +5746,7 @@
                                     "maxclass": "inlet",
                                     "numinlets": 0,
                                     "numoutlets": 1,
-                                    "outlettype": [ "multichannelsignal" ],
+                                    "outlettype": [ "signal" ],
                                     "patching_rect": [ 40.0, 121.0, 30.0, 30.0 ]
                                 }
                             },
@@ -5769,7 +5790,7 @@
                                     "maxclass": "inlet",
                                     "numinlets": 0,
                                     "numoutlets": 1,
-                                    "outlettype": [ "multichannelsignal" ],
+                                    "outlettype": [ "signal" ],
                                     "patching_rect": [ 210.0, 121.0, 30.0, 30.0 ]
                                 }
                             },
@@ -5813,7 +5834,7 @@
                                     "maxclass": "inlet",
                                     "numinlets": 0,
                                     "numoutlets": 1,
-                                    "outlettype": [ "multichannelsignal" ],
+                                    "outlettype": [ "signal" ],
                                     "patching_rect": [ 380.0, 121.0, 30.0, 30.0 ]
                                 }
                             },
@@ -5857,7 +5878,7 @@
                                     "maxclass": "inlet",
                                     "numinlets": 0,
                                     "numoutlets": 1,
-                                    "outlettype": [ "multichannelsignal" ],
+                                    "outlettype": [ "signal" ],
                                     "patching_rect": [ 550.0, 121.0, 30.0, 30.0 ]
                                 }
                             },
@@ -5901,7 +5922,7 @@
                                     "maxclass": "inlet",
                                     "numinlets": 0,
                                     "numoutlets": 1,
-                                    "outlettype": [ "multichannelsignal" ],
+                                    "outlettype": [ "signal" ],
                                     "patching_rect": [ 720.0, 121.0, 30.0, 30.0 ]
                                 }
                             },
@@ -5945,7 +5966,7 @@
                                     "maxclass": "inlet",
                                     "numinlets": 0,
                                     "numoutlets": 1,
-                                    "outlettype": [ "multichannelsignal" ],
+                                    "outlettype": [ "signal" ],
                                     "patching_rect": [ 890.0, 121.0, 30.0, 30.0 ]
                                 }
                             },
@@ -6318,7 +6339,7 @@
                     "outlettype": [ "list", "float", "float", "float", "float", "list", "int" ],
                     "parameter_enable": 0,
                     "patching_rect": [ 101.78571331501007, 67.21428740024567, 193.0, 95.0 ],
-                    "setfilter": [ 0, 2, 1, 0, 0, 185.7497100830078, 1.044811725616455, 0.9178906083106995, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ]
+                    "setfilter": [ 0, 2, 1, 0, 0, 185.7497100830078, 1.044811725616455, 0.917890608310699, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ]
                 }
             },
             {
@@ -7814,6 +7835,547 @@
             },
             {
                 "box": {
+                    "id": "voice-track-predef",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 3,
+                    "outlettype": [ "", "", "" ],
+                    "patching_rect": [ 705.0, 175.0, 448.0, 26.0 ],
+                    "saved_object_attributes": {
+                        "savegui": 0,
+                        "verbose": 1
+                    },
+                    "text": "mubu.track voiceDB audio @predef 1 @samplerate audio @maxsize 1920000"
+                }
+            },
+            {
+                "box": {
+                    "id": "experience-mode-label",
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 464.0, 1240.0, 55.0, 24.0 ],
+                    "presentation": 1,
+                    "presentation_rect": [ 34.0, 905.0, 55.0, 24.0 ],
+                    "text": "MODE"
+                }
+            },
+            {
+                "box": {
+                    "id": "experience-mode",
+                    "items": [ "Interaction", ",", "Performance" ],
+                    "maxclass": "umenu",
+                    "numinlets": 1,
+                    "numoutlets": 3,
+                    "outlettype": [ "int", "", "" ],
+                    "parameter_enable": 0,
+                    "patching_rect": [ 525.0, 1240.0, 160.0, 26.0 ],
+                    "presentation": 1,
+                    "presentation_rect": [ 100.0, 905.0, 160.0, 26.0 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "experience-mode-send",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 750.0, 1240.0, 170.0, 26.0 ],
+                    "text": "s experience_mode_select"
+                }
+            },
+            {
+                "box": {
+                    "id": "experience-mode-help",
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 464.0, 1275.0, 610.0, 24.0 ],
+                    "presentation": 1,
+                    "presentation_rect": [ 280.0, 905.0, 650.0, 24.0 ],
+                    "text": "Interaction: self voice  |  Performance: MuBu grain takes + files"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-section",
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 2250.0, 0.0, 420.0, 24.0 ],
+                    "text": "PERFORMANCE  |  SOURCE AND MODE ROUTING"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-record-title",
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 2250.0, 45.0, 300.0, 24.0 ],
+                    "text": "PERFORMANCE  /  MuBu TAKES"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-mic-bus",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [ "signal" ],
+                    "patching_rect": [ 2250, 155, 135, 26 ],
+                    "text": "r~ m1-perf-mic"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-rec-toggle",
+                    "maxclass": "toggle",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [ "int" ],
+                    "parameter_enable": 0,
+                    "patching_rect": [ 3200, 40, 24, 24 ],
+                    "presentation": 1,
+                    "presentation_rect": [ 345.0, 980.0, 24.0, 24.0 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-play-title",
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 2730.0, 45.0, 300.0, 24.0 ],
+                    "text": "LIVE GRANULAR  /  current take"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-play-toggle",
+                    "maxclass": "toggle",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [ "int" ],
+                    "parameter_enable": 0,
+                    "patching_rect": [ 3620, 40, 24, 24 ],
+                    "presentation": 1,
+                    "presentation_rect": [ 150.0, 1020.0, 24.0, 24.0 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-file-title",
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 2250, 300, 340, 24 ],
+                    "text": "PRE-RECORDED  /  drop multiple files below"
+                }
+            },
+            {
+                "box": {
+                    "basictuning": 0,
+                    "data": {
+                        "clips": []
+                    },
+                    "followglobaltempo": 0,
+                    "formantcorrection": 0,
+                    "id": "performance-files",
+                    "maxclass": "playlist~",
+                    "mode": 0,
+                    "numinlets": 1,
+                    "numoutlets": 5,
+                    "originallength": [ 0 ],
+                    "originaltempo": 0,
+                    "outlettype": [ "signal", "signal", "signal", "", "dictionary" ],
+                    "parameter_enable": 0,
+                    "patching_rect": [ 2250, 335, 350, 180 ],
+                    "pitchcorrection": 0,
+                    "presentation": 1,
+                    "presentation_rect": [ 550, 975, 425, 280 ],
+                    "quality": 0,
+                    "saved_attribute_attributes": {
+                        "candicane2": {
+                            "expression": ""
+                        },
+                        "candicane3": {
+                            "expression": ""
+                        },
+                        "candicane4": {
+                            "expression": ""
+                        },
+                        "candicane5": {
+                            "expression": ""
+                        },
+                        "candicane6": {
+                            "expression": ""
+                        },
+                        "candicane7": {
+                            "expression": ""
+                        },
+                        "candicane8": {
+                            "expression": ""
+                        }
+                    },
+                    "timestretch": [ 0 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-file-help",
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 2450, 535, 470, 24 ],
+                    "text": "Click a clip or send a trigger to playlist~; edit trigger rules here."
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-mode-title",
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 2250, 600, 500, 24 ],
+                    "text": "MODE ROUTER  /  1 interaction, 2 performance"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-select-control",
+                    "maxclass": "newobj",
+                    "numinlets": 0,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 2250, 635, 170, 26 ],
+                    "text": "r experience_mode_select"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-route-info",
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 2250, 970, 700, 24 ],
+                    "text": "Source 1: granular take  |  Source 2: pre-recorded files  |  3-6 reserved"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-mic-send",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 100.0, 480.0, 115.0, 26.0 ],
+                    "text": "s~ m1-perf-mic"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-name-1",
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 2250.0, 800, 135.0, 24.0 ],
+                    "text": "SOURCE 1  LIVE"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-selector-1",
+                    "maxclass": "newobj",
+                    "numinlets": 3,
+                    "numoutlets": 1,
+                    "outlettype": [ "signal" ],
+                    "patching_rect": [ 2250.0, 835, 100.0, 26.0 ],
+                    "text": "selector~ 2"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-name-2",
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 2395.0, 800, 135.0, 24.0 ],
+                    "text": "SOURCE 2  FILE"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-selector-2",
+                    "maxclass": "newobj",
+                    "numinlets": 3,
+                    "numoutlets": 1,
+                    "outlettype": [ "signal" ],
+                    "patching_rect": [ 2395.0, 835, 100.0, 26.0 ],
+                    "text": "selector~ 2"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-name-3",
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 2540.0, 800, 135.0, 24.0 ],
+                    "text": "SOURCE 3  RESERVED"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-selector-3",
+                    "maxclass": "newobj",
+                    "numinlets": 3,
+                    "numoutlets": 1,
+                    "outlettype": [ "signal" ],
+                    "patching_rect": [ 2540.0, 835, 100.0, 26.0 ],
+                    "text": "selector~ 2"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-name-4",
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 2685.0, 800, 135.0, 24.0 ],
+                    "text": "SOURCE 4  RESERVED"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-selector-4",
+                    "maxclass": "newobj",
+                    "numinlets": 3,
+                    "numoutlets": 1,
+                    "outlettype": [ "signal" ],
+                    "patching_rect": [ 2685.0, 835, 100.0, 26.0 ],
+                    "text": "selector~ 2"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-name-5",
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 2830.0, 800, 135.0, 24.0 ],
+                    "text": "SOURCE 5  RESERVED"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-selector-5",
+                    "maxclass": "newobj",
+                    "numinlets": 3,
+                    "numoutlets": 1,
+                    "outlettype": [ "signal" ],
+                    "patching_rect": [ 2830.0, 835, 100.0, 26.0 ],
+                    "text": "selector~ 2"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-name-6",
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 2975.0, 800, 135.0, 24.0 ],
+                    "text": "SOURCE 6  RESERVED"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-selector-6",
+                    "maxclass": "newobj",
+                    "numinlets": 3,
+                    "numoutlets": 1,
+                    "outlettype": [ "signal" ],
+                    "patching_rect": [ 2975.0, 835, 100.0, 26.0 ],
+                    "text": "selector~ 2"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-default",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 3200, 1110, 95, 26 ],
+                    "text": "loadmess 0"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-present-heading",
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 3200, -65, 350, 28 ],
+                    "presentation": 1,
+                    "presentation_rect": [ 34.0, 862.0, 350.0, 24.0 ],
+                    "text": "PERFORMANCE  |  LIVE / FILES"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-present-record-label",
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 3200, -35, 250, 24 ],
+                    "presentation": 1,
+                    "presentation_rect": [ 34.0, 945.0, 250.0, 24.0 ],
+                    "text": "TAKE RECORD  /  P1 right arm"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-present-auto-label",
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 3410, 10, 110, 24 ],
+                    "presentation": 1,
+                    "presentation_rect": [ 34.0, 980.0, 110.0, 24.0 ],
+                    "text": "ARM TRIGGER"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-auto-enable",
+                    "maxclass": "toggle",
+                    "varname": "performance-auto-enable",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [ "int" ],
+                    "parameter_enable": 0,
+                    "patching_rect": [ 3410, 40, 24, 24 ],
+                    "presentation": 1,
+                    "presentation_rect": [ 150.0, 980.0, 24.0, 24.0 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-auto-default",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 3450, 40, 90, 26 ],
+                    "text": "loadmess 1"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-present-manual-label",
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 3200, 10, 140, 24 ],
+                    "presentation": 1,
+                    "presentation_rect": [ 200.0, 980.0, 140.0, 24.0 ],
+                    "text": "MANUAL RECORD"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-present-active-label",
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 3830, 10, 110, 24 ],
+                    "presentation": 1,
+                    "presentation_rect": [ 395.0, 980.0, 100.0, 24.0 ],
+                    "text": "RECORDING"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-rec-indicator",
+                    "maxclass": "toggle",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [ "int" ],
+                    "parameter_enable": 0,
+                    "patching_rect": [ 3830, 40, 24, 24 ],
+                    "presentation": 1,
+                    "presentation_rect": [ 500.0, 980.0, 24.0, 24.0 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-present-play-label",
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 3620, 10, 110, 24 ],
+                    "presentation": 1,
+                    "presentation_rect": [ 34.0, 1020.0, 100.0, 24.0 ],
+                    "text": "GRAIN PLAY"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-present-files-label",
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 2250, 570, 350, 24 ],
+                    "presentation": 1,
+                    "presentation_rect": [ 550, 945, 400, 24 ],
+                    "text": "PRE-RECORDED  /  click a clip to play"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-arm-angle",
+                    "maxclass": "newobj",
+                    "numinlets": 0,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 3200, 785, 125, 26 ],
+                    "text": "r Rup1"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-arm-valid",
+                    "maxclass": "newobj",
+                    "numinlets": 0,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 3440, 785, 125, 26 ],
+                    "text": "r RupValid1"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-body-active",
+                    "maxclass": "newobj",
+                    "numinlets": 0,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 3680, 785, 125, 26 ],
+                    "text": "r bodyactive1"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-arm-angle-label",
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 3200, 750, 500, 24 ],
+                    "text": "P1 RIGHT ARM  /  start and stop angles are editable below"
+                }
+            },
+            {
+                "box": {
                     "background": 1,
                     "id": "elevation-controls-panel",
                     "maxclass": "panel",
@@ -7944,17 +8506,752 @@
             },
             {
                 "box": {
-                    "id": "voice-track-predef",
-                    "maxclass": "newobj",
+                    "angle": 270.0,
+                    "background": 1,
+                    "bgcolor": [ 0.46, 0.47, 0.5, 0.1 ],
+                    "id": "performance-present-panel",
+                    "maxclass": "panel",
+                    "mode": 0,
                     "numinlets": 1,
-                    "numoutlets": 3,
-                    "outlettype": [ "", "", "" ],
-                    "patching_rect": [ 705.0, 175.0, 448.0, 26.0 ],
-                    "saved_object_attributes": {
-                        "savegui": 0,
-                        "verbose": 1
-                    },
-                    "text": "mubu.track voiceDB audio @predef 1 @samplerate audio @maxsize 1920000"
+                    "numoutlets": 0,
+                    "patching_rect": [ 3180, -85, 860, 825 ],
+                    "presentation": 1,
+                    "presentation_rect": [ 20, 850, 990, 435 ],
+                    "proportion": 0.5
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-menu-to-selector-index",
+                    "maxclass": "newobj",
+                    "text": "+ 1",
+                    "patching_rect": [ 700, 1240, 40, 26 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-interaction-pack",
+                    "maxclass": "newobj",
+                    "text": "mc.pack~ 6",
+                    "patching_rect": [ 1480, 230, 120, 26 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-interaction-bus-send",
+                    "maxclass": "newobj",
+                    "text": "mc.send~ m1-interaction-six 6",
+                    "patching_rect": [ 1480, 310, 190, 26 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-selected-bus-receive",
+                    "maxclass": "newobj",
+                    "text": "mc.receive~ m1-selected-six 6",
+                    "patching_rect": [ 1020, 245, 190, 26 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-selected-unpack",
+                    "maxclass": "newobj",
+                    "text": "mc.unpack~ 6",
+                    "patching_rect": [ 1050, 280, 145, 26 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-interaction-bus-receive",
+                    "maxclass": "newobj",
+                    "text": "mc.receive~ m1-interaction-six 6",
+                    "patching_rect": [ 2250, 690, 240, 26 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-interaction-unpack",
+                    "maxclass": "newobj",
+                    "text": "mc.unpack~ 6",
+                    "patching_rect": [ 2250, 725, 850, 26 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-selected-pack",
+                    "maxclass": "newobj",
+                    "text": "mc.pack~ 6",
+                    "patching_rect": [ 2250, 880, 850, 26 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-selected-bus-send",
+                    "maxclass": "newobj",
+                    "text": "mc.send~ m1-selected-six 6",
+                    "patching_rect": [ 2500, 920, 190, 26 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-mubu",
+                    "maxclass": "newobj",
+                    "patching_rect": [ 2250, 75, 190, 26 ],
+                    "text": "mubu performanceDB @numbuffers 1"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-audio-track",
+                    "maxclass": "newobj",
+                    "patching_rect": [ 2250, 110, 435, 26 ],
+                    "text": "mubu.track performanceDB audio @predef 1 @samplerate audio @maxsize 2880000"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-mubu-command",
+                    "maxclass": "newobj",
+                    "patching_rect": [ 2460, 75, 205, 26 ],
+                    "text": "r m1_perf_mubu_command"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-mubu-recorder",
+                    "maxclass": "newobj",
+                    "patching_rect": [ 2250, 235, 335, 26 ],
+                    "text": "mubu.record~ 1 performanceDB audio"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-recorder-command",
+                    "maxclass": "newobj",
+                    "patching_rect": [ 2250, 195, 220, 26 ],
+                    "text": "r m1_perf_record_command"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-granulator",
+                    "maxclass": "newobj",
+                    "patching_rect": [ 2730, 170, 365, 43 ],
+                    "text": "mubu.granular~ 1 performanceDB @audio audio @play 0 @resampling 0 @resamplingvar 0 @centered 0 @outputposition 1 @durationvar 0 @periodvar 0 @maxresampling 3600"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-granulator-command",
+                    "maxclass": "newobj",
+                    "patching_rect": [ 2730, 125, 225, 26 ],
+                    "text": "r m1_perf_grain_command"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-granulator-label",
+                    "maxclass": "comment",
+                    "patching_rect": [ 2730, 210, 310, 24 ],
+                    "text": "Grain output -> performance source 1"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-take-controller",
+                    "maxclass": "newobj",
+                    "patching_rect": [ 3200, 975, 225, 26 ],
+                    "text": "js performance_take_control.js"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-controller-label",
+                    "maxclass": "comment",
+                    "patching_rect": [ 3200, 905, 650, 24 ],
+                    "text": "TAKE CONTROL  /  arm latch, buffer selection, record, live grain position"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-controller-mubu-send",
+                    "maxclass": "newobj",
+                    "patching_rect": [ 3200, 1015, 220, 26 ],
+                    "text": "s m1_perf_mubu_command"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-controller-record-send",
+                    "maxclass": "newobj",
+                    "patching_rect": [ 3440, 1015, 220, 26 ],
+                    "text": "s m1_perf_record_command"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-controller-grain-send",
+                    "maxclass": "newobj",
+                    "patching_rect": [ 3680, 1015, 220, 26 ],
+                    "text": "s m1_perf_grain_command"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-controller-state-send",
+                    "maxclass": "newobj",
+                    "patching_rect": [ 3200, 1055, 205, 26 ],
+                    "text": "s m1_perf_record_state"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-controller-manual-send",
+                    "maxclass": "newobj",
+                    "patching_rect": [ 3440, 1055, 205, 26 ],
+                    "text": "s m1_perf_manual_reset"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-state-receive",
+                    "maxclass": "newobj",
+                    "patching_rect": [ 3830, 80, 205, 26 ],
+                    "text": "r m1_perf_record_state"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-manual-receive",
+                    "maxclass": "newobj",
+                    "patching_rect": [ 3200, 170, 205, 26 ],
+                    "text": "r m1_perf_manual_reset"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-controller-input",
+                    "maxclass": "newobj",
+                    "patching_rect": [ 3200, 940, 220, 26 ],
+                    "text": "r m1_perf_state_control"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-input-mode-prepend",
+                    "maxclass": "newobj",
+                    "patching_rect": [ 2500, 635, 150, 26 ],
+                    "text": "prepend mode"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-input-mode-send",
+                    "maxclass": "newobj",
+                    "patching_rect": [ 2670, 635, 195, 26 ],
+                    "text": "s m1_perf_state_control"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-input-manual-prepend",
+                    "maxclass": "newobj",
+                    "patching_rect": [ 3200, 102, 150, 26 ],
+                    "text": "prepend manual"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-input-manual-send",
+                    "maxclass": "newobj",
+                    "patching_rect": [ 3200, 136, 195, 26 ],
+                    "text": "s m1_perf_state_control"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-input-auto-prepend",
+                    "maxclass": "newobj",
+                    "patching_rect": [ 3410, 102, 150, 26 ],
+                    "text": "prepend arm_enable"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-input-auto-send",
+                    "maxclass": "newobj",
+                    "patching_rect": [ 3410, 136, 195, 26 ],
+                    "text": "s m1_perf_state_control"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-input-play-prepend",
+                    "maxclass": "newobj",
+                    "patching_rect": [ 3620, 102, 150, 26 ],
+                    "text": "prepend play_enable"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-input-play-send",
+                    "maxclass": "newobj",
+                    "patching_rect": [ 3620, 136, 195, 26 ],
+                    "text": "s m1_perf_state_control"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-input-angle-prepend",
+                    "maxclass": "newobj",
+                    "patching_rect": [ 3200, 820, 150, 26 ],
+                    "text": "prepend angle"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-input-angle-send",
+                    "maxclass": "newobj",
+                    "patching_rect": [ 3200, 855, 205, 26 ],
+                    "text": "s m1_perf_state_control"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-input-valid-prepend",
+                    "maxclass": "newobj",
+                    "patching_rect": [ 3440, 820, 150, 26 ],
+                    "text": "prepend valid"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-input-valid-send",
+                    "maxclass": "newobj",
+                    "patching_rect": [ 3440, 855, 205, 26 ],
+                    "text": "s m1_perf_state_control"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-input-active-prepend",
+                    "maxclass": "newobj",
+                    "patching_rect": [ 3680, 820, 150, 26 ],
+                    "text": "prepend active"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-input-active-send",
+                    "maxclass": "newobj",
+                    "patching_rect": [ 3680, 855, 205, 26 ],
+                    "text": "s m1_perf_state_control"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-start-angle-label",
+                    "maxclass": "comment",
+                    "patching_rect": [ 3200, 220, 180, 24 ],
+                    "text": "START ANGLE (°)",
+                    "presentation": 1,
+                    "presentation_rect": [ 200, 1099, 160, 24 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-start-angle",
+                    "maxclass": "flonum",
+                    "patching_rect": [ 3200, 248, 70, 26 ],
+                    "varname": "performance-start-angle",
+                    "minimum": 10,
+                    "maximum": 90,
+                    "presentation": 1,
+                    "presentation_rect": [ 200, 1125, 70, 26 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-start-angle-prepend",
+                    "maxclass": "newobj",
+                    "patching_rect": [ 3200, 282, 170, 26 ],
+                    "text": "prepend start_angle"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-start-angle-send",
+                    "maxclass": "newobj",
+                    "patching_rect": [ 3200, 314, 205, 26 ],
+                    "text": "s m1_perf_state_control"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-start-angle-default",
+                    "maxclass": "newobj",
+                    "patching_rect": [ 3290, 248, 95, 26 ],
+                    "text": "loadmess 80"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-stop-angle-label",
+                    "maxclass": "comment",
+                    "patching_rect": [ 3600, 220, 180, 24 ],
+                    "text": "STOP ANGLE (°)",
+                    "presentation": 1,
+                    "presentation_rect": [ 400, 1099, 135, 24 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-stop-angle",
+                    "maxclass": "flonum",
+                    "patching_rect": [ 3600, 248, 70, 26 ],
+                    "varname": "performance-stop-angle",
+                    "minimum": -10,
+                    "maximum": 80,
+                    "presentation": 1,
+                    "presentation_rect": [ 400, 1125, 70, 26 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-stop-angle-prepend",
+                    "maxclass": "newobj",
+                    "patching_rect": [ 3600, 282, 170, 26 ],
+                    "text": "prepend stop_angle"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-stop-angle-send",
+                    "maxclass": "newobj",
+                    "patching_rect": [ 3600, 314, 205, 26 ],
+                    "text": "s m1_perf_state_control"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-stop-angle-default",
+                    "maxclass": "newobj",
+                    "patching_rect": [ 3690, 248, 95, 26 ],
+                    "text": "loadmess 5"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-grain-duration-label",
+                    "maxclass": "comment",
+                    "patching_rect": [ 3200, 350, 180, 24 ],
+                    "text": "DURATION (ms)",
+                    "presentation": 1,
+                    "presentation_rect": [ 200, 1039, 160, 24 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-grain-duration",
+                    "maxclass": "flonum",
+                    "patching_rect": [ 3200, 378, 70, 26 ],
+                    "varname": "performance-grain-duration",
+                    "minimum": 10,
+                    "maximum": 1000,
+                    "presentation": 1,
+                    "presentation_rect": [ 200, 1065, 70, 26 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-grain-duration-message",
+                    "maxclass": "message",
+                    "patching_rect": [ 3200, 412, 170, 26 ],
+                    "text": "duration $1 0"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-grain-duration-send",
+                    "maxclass": "newobj",
+                    "patching_rect": [ 3200, 444, 205, 26 ],
+                    "text": "s m1_perf_grain_command"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-grain-duration-default",
+                    "maxclass": "newobj",
+                    "patching_rect": [ 3290, 378, 95, 26 ],
+                    "text": "loadmess 100"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-grain-period-label",
+                    "maxclass": "comment",
+                    "patching_rect": [ 3600, 350, 180, 24 ],
+                    "text": "PERIOD (ms)",
+                    "presentation": 1,
+                    "presentation_rect": [ 400, 1039, 135, 24 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-grain-period",
+                    "maxclass": "flonum",
+                    "patching_rect": [ 3600, 378, 70, 26 ],
+                    "varname": "performance-grain-period",
+                    "minimum": 10,
+                    "maximum": 1000,
+                    "presentation": 1,
+                    "presentation_rect": [ 400, 1065, 70, 26 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-grain-period-message",
+                    "maxclass": "message",
+                    "patching_rect": [ 3600, 412, 170, 26 ],
+                    "text": "period $1 0"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-grain-period-send",
+                    "maxclass": "newobj",
+                    "patching_rect": [ 3600, 444, 205, 26 ],
+                    "text": "s m1_perf_grain_command"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-grain-period-default",
+                    "maxclass": "newobj",
+                    "patching_rect": [ 3690, 378, 95, 26 ],
+                    "text": "loadmess 50"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-grain-pitch-label",
+                    "maxclass": "comment",
+                    "patching_rect": [ 3200, 480, 180, 24 ],
+                    "text": "PITCH (cents)",
+                    "presentation": 1,
+                    "presentation_rect": [ 200, 1214, 160, 24 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-grain-pitch",
+                    "maxclass": "flonum",
+                    "patching_rect": [ 3200, 508, 70, 26 ],
+                    "varname": "performance-grain-pitch",
+                    "minimum": -2400,
+                    "maximum": 2400,
+                    "presentation": 1,
+                    "presentation_rect": [ 200, 1240, 70, 26 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-grain-pitch-message",
+                    "maxclass": "message",
+                    "patching_rect": [ 3200, 542, 170, 26 ],
+                    "text": "resampling $1"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-grain-pitch-send",
+                    "maxclass": "newobj",
+                    "patching_rect": [ 3200, 574, 205, 26 ],
+                    "text": "s m1_perf_grain_command"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-grain-pitch-default",
+                    "maxclass": "newobj",
+                    "patching_rect": [ 3290, 508, 95, 26 ],
+                    "text": "loadmess 0"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-grain-random-label",
+                    "maxclass": "comment",
+                    "patching_rect": [ 3600, 480, 180, 24 ],
+                    "text": "RANDOM (cents)",
+                    "presentation": 1,
+                    "presentation_rect": [ 400, 1214, 135, 24 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-grain-random",
+                    "maxclass": "flonum",
+                    "patching_rect": [ 3600, 508, 70, 26 ],
+                    "varname": "performance-grain-random",
+                    "minimum": 0,
+                    "maximum": 1200,
+                    "presentation": 1,
+                    "presentation_rect": [ 400, 1240, 70, 26 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-grain-random-message",
+                    "maxclass": "message",
+                    "patching_rect": [ 3600, 542, 170, 26 ],
+                    "text": "resamplingvar $1"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-grain-random-send",
+                    "maxclass": "newobj",
+                    "patching_rect": [ 3600, 574, 205, 26 ],
+                    "text": "s m1_perf_grain_command"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-grain-random-default",
+                    "maxclass": "newobj",
+                    "patching_rect": [ 3690, 508, 95, 26 ],
+                    "text": "loadmess 0"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-grain-position-label",
+                    "maxclass": "comment",
+                    "patching_rect": [ 3200, 610, 180, 24 ],
+                    "text": "POSITION (ms)",
+                    "presentation": 1,
+                    "presentation_rect": [ 400, 1149, 135, 24 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-grain-position",
+                    "maxclass": "flonum",
+                    "patching_rect": [ 3200, 638, 70, 26 ],
+                    "varname": "performance-grain-position",
+                    "minimum": 0,
+                    "maximum": 60000,
+                    "presentation": 1,
+                    "presentation_rect": [ 400, 1175, 70, 26 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-grain-position-prepend",
+                    "maxclass": "newobj",
+                    "patching_rect": [ 3200, 672, 170, 26 ],
+                    "text": "prepend position"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-grain-position-send",
+                    "maxclass": "newobj",
+                    "patching_rect": [ 3200, 704, 205, 26 ],
+                    "text": "s m1_perf_state_control"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-grain-position-default",
+                    "maxclass": "newobj",
+                    "patching_rect": [ 3290, 638, 95, 26 ],
+                    "text": "loadmess 0"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-follow-label",
+                    "maxclass": "comment",
+                    "patching_rect": [ 3600, 610, 145, 24 ],
+                    "text": "FOLLOW LIVE",
+                    "presentation": 1,
+                    "presentation_rect": [ 34, 1170, 110, 24 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-follow-live",
+                    "maxclass": "toggle",
+                    "patching_rect": [ 3600, 638, 24, 24 ],
+                    "varname": "performance-follow-live",
+                    "presentation": 1,
+                    "presentation_rect": [ 150, 1170, 24, 24 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-follow-default",
+                    "maxclass": "newobj",
+                    "patching_rect": [ 3640, 638, 90, 26 ],
+                    "text": "loadmess 1"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-input-follow-prepend",
+                    "maxclass": "newobj",
+                    "patching_rect": [ 3600, 672, 130, 26 ],
+                    "text": "prepend follow_live"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-input-follow-send",
+                    "maxclass": "newobj",
+                    "patching_rect": [ 3600, 704, 205, 26 ],
+                    "text": "s m1_perf_state_control"
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-grain-play-default",
+                    "maxclass": "newobj",
+                    "text": "loadmess 1",
+                    "patching_rect": [ 3660, 40, 95, 26 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-grain-audio-send",
+                    "maxclass": "newobj",
+                    "text": "s~ m1_perf_grain_audio",
+                    "patching_rect": [ 2730, 245, 185, 26 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-grain-audio-receive",
+                    "maxclass": "newobj",
+                    "text": "r~ m1_perf_grain_audio",
+                    "patching_rect": [ 2200, 770, 185, 26 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-file-audio-send",
+                    "maxclass": "newobj",
+                    "text": "s~ m1_perf_file_audio",
+                    "patching_rect": [ 2250, 535, 185, 26 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "performance-file-audio-receive",
+                    "maxclass": "newobj",
+                    "text": "r~ m1_perf_file_audio",
+                    "patching_rect": [ 2395, 770, 185, 26 ]
                 }
             }
         ],
@@ -8237,6 +9534,14 @@
             {
                 "patchline": {
                     "destination": [ "obj-21", 0 ],
+                    "order": 1,
+                    "source": [ "obj-8", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "performance-mic-send", 0 ],
+                    "order": 0,
                     "source": [ "obj-8", 0 ]
                 }
             },
@@ -8357,6 +9662,18 @@
             },
             {
                 "patchline": {
+                    "destination": [ "performance-auto-enable", 0 ],
+                    "source": [ "performance-auto-default", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "experience-mode", 0 ],
+                    "source": [ "performance-default", 0 ]
+                }
+            },
+            {
+                "patchline": {
                     "destination": [ "perf-granular-mul", 0 ],
                     "source": [ "perf-gain", 0 ]
                 }
@@ -8401,8 +9718,44 @@
             },
             {
                 "patchline": {
-                    "destination": [ "obj-47", 0 ],
-                    "source": [ "perf-record", 0 ]
+                    "destination": [ "performance-selector-1", 0 ],
+                    "order": 6,
+                    "source": [ "performance-select-control", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "performance-selector-2", 0 ],
+                    "order": 5,
+                    "source": [ "performance-select-control", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "performance-selector-3", 0 ],
+                    "order": 3,
+                    "source": [ "performance-select-control", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "performance-selector-4", 0 ],
+                    "order": 2,
+                    "source": [ "performance-select-control", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "performance-selector-5", 0 ],
+                    "order": 1,
+                    "source": [ "performance-select-control", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "performance-selector-6", 0 ],
+                    "order": 0,
+                    "source": [ "performance-select-control", 0 ]
                 }
             },
             {
@@ -8794,48 +10147,6 @@
             },
             {
                 "patchline": {
-                    "color": [ 0.16, 0.5, 0.41, 0.92 ],
-                    "destination": [ "voice-spatial-mix", 5 ],
-                    "source": [ "voice-playback", 5 ]
-                }
-            },
-            {
-                "patchline": {
-                    "color": [ 0.16, 0.5, 0.41, 0.92 ],
-                    "destination": [ "voice-spatial-mix", 4 ],
-                    "source": [ "voice-playback", 4 ]
-                }
-            },
-            {
-                "patchline": {
-                    "color": [ 0.16, 0.5, 0.41, 0.92 ],
-                    "destination": [ "voice-spatial-mix", 3 ],
-                    "source": [ "voice-playback", 3 ]
-                }
-            },
-            {
-                "patchline": {
-                    "color": [ 0.16, 0.5, 0.41, 0.92 ],
-                    "destination": [ "voice-spatial-mix", 2 ],
-                    "source": [ "voice-playback", 2 ]
-                }
-            },
-            {
-                "patchline": {
-                    "color": [ 0.16, 0.5, 0.41, 0.92 ],
-                    "destination": [ "voice-spatial-mix", 1 ],
-                    "source": [ "voice-playback", 1 ]
-                }
-            },
-            {
-                "patchline": {
-                    "color": [ 0.16, 0.5, 0.41, 0.92 ],
-                    "destination": [ "voice-spatial-mix", 0 ],
-                    "source": [ "voice-playback", 0 ]
-                }
-            },
-            {
-                "patchline": {
                     "destination": [ "obj-41", 1 ],
                     "midpoints": [ 374.5, 306.0, 475.9848232269287, 306.0 ],
                     "order": 1,
@@ -8872,6 +10183,522 @@
                     "midpoints": [ 1462.999988436699, 360.30206763744354, 1222.0, 360.30206763744354 ],
                     "source": [ "voice-spatial-mix", 1 ]
                 }
+            },
+            {
+                "patchline": {
+                    "source": [ "interaction-record-toggle", 0 ],
+                    "destination": [ "obj-47", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "experience-mode", 0 ],
+                    "destination": [ "performance-menu-to-selector-index", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-menu-to-selector-index", 0 ],
+                    "destination": [ "experience-mode-send", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "voice-playback", 0 ],
+                    "destination": [ "performance-interaction-pack", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-selected-unpack", 0 ],
+                    "destination": [ "voice-spatial-mix", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-interaction-unpack", 0 ],
+                    "destination": [ "performance-selector-1", 1 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-selector-1", 0 ],
+                    "destination": [ "performance-selected-pack", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "voice-playback", 1 ],
+                    "destination": [ "performance-interaction-pack", 1 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-selected-unpack", 1 ],
+                    "destination": [ "voice-spatial-mix", 1 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-interaction-unpack", 1 ],
+                    "destination": [ "performance-selector-2", 1 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-selector-2", 0 ],
+                    "destination": [ "performance-selected-pack", 1 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "voice-playback", 2 ],
+                    "destination": [ "performance-interaction-pack", 2 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-selected-unpack", 2 ],
+                    "destination": [ "voice-spatial-mix", 2 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-interaction-unpack", 2 ],
+                    "destination": [ "performance-selector-3", 1 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-selector-3", 0 ],
+                    "destination": [ "performance-selected-pack", 2 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "voice-playback", 3 ],
+                    "destination": [ "performance-interaction-pack", 3 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-selected-unpack", 3 ],
+                    "destination": [ "voice-spatial-mix", 3 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-interaction-unpack", 3 ],
+                    "destination": [ "performance-selector-4", 1 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-selector-4", 0 ],
+                    "destination": [ "performance-selected-pack", 3 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "voice-playback", 4 ],
+                    "destination": [ "performance-interaction-pack", 4 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-selected-unpack", 4 ],
+                    "destination": [ "voice-spatial-mix", 4 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-interaction-unpack", 4 ],
+                    "destination": [ "performance-selector-5", 1 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-selector-5", 0 ],
+                    "destination": [ "performance-selected-pack", 4 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "voice-playback", 5 ],
+                    "destination": [ "performance-interaction-pack", 5 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-selected-unpack", 5 ],
+                    "destination": [ "voice-spatial-mix", 5 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-interaction-unpack", 5 ],
+                    "destination": [ "performance-selector-6", 1 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-selector-6", 0 ],
+                    "destination": [ "performance-selected-pack", 5 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-interaction-pack", 0 ],
+                    "destination": [ "performance-interaction-bus-send", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-selected-bus-receive", 0 ],
+                    "destination": [ "performance-selected-unpack", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-interaction-bus-receive", 0 ],
+                    "destination": [ "performance-interaction-unpack", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-selected-pack", 0 ],
+                    "destination": [ "performance-selected-bus-send", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-mubu-command", 0 ],
+                    "destination": [ "performance-mubu", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-mic-bus", 0 ],
+                    "destination": [ "performance-mubu-recorder", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-recorder-command", 0 ],
+                    "destination": [ "performance-mubu-recorder", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-granulator-command", 0 ],
+                    "destination": [ "performance-granulator", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-controller-input", 0 ],
+                    "destination": [ "performance-take-controller", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-take-controller", 0 ],
+                    "destination": [ "performance-controller-mubu-send", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-take-controller", 1 ],
+                    "destination": [ "performance-controller-record-send", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-take-controller", 2 ],
+                    "destination": [ "performance-controller-grain-send", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-take-controller", 3 ],
+                    "destination": [ "performance-controller-state-send", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-take-controller", 4 ],
+                    "destination": [ "performance-controller-manual-send", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-state-receive", 0 ],
+                    "destination": [ "performance-rec-indicator", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-manual-receive", 0 ],
+                    "destination": [ "performance-rec-toggle", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-select-control", 0 ],
+                    "destination": [ "performance-input-mode-prepend", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-input-mode-prepend", 0 ],
+                    "destination": [ "performance-input-mode-send", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-rec-toggle", 0 ],
+                    "destination": [ "performance-input-manual-prepend", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-input-manual-prepend", 0 ],
+                    "destination": [ "performance-input-manual-send", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-auto-enable", 0 ],
+                    "destination": [ "performance-input-auto-prepend", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-input-auto-prepend", 0 ],
+                    "destination": [ "performance-input-auto-send", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-play-toggle", 0 ],
+                    "destination": [ "performance-input-play-prepend", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-input-play-prepend", 0 ],
+                    "destination": [ "performance-input-play-send", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-arm-angle", 0 ],
+                    "destination": [ "performance-input-angle-prepend", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-input-angle-prepend", 0 ],
+                    "destination": [ "performance-input-angle-send", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-arm-valid", 0 ],
+                    "destination": [ "performance-input-valid-prepend", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-input-valid-prepend", 0 ],
+                    "destination": [ "performance-input-valid-send", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-body-active", 0 ],
+                    "destination": [ "performance-input-active-prepend", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-input-active-prepend", 0 ],
+                    "destination": [ "performance-input-active-send", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-start-angle", 0 ],
+                    "destination": [ "performance-start-angle-prepend", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-start-angle-prepend", 0 ],
+                    "destination": [ "performance-start-angle-send", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-start-angle-default", 0 ],
+                    "destination": [ "performance-start-angle", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-stop-angle", 0 ],
+                    "destination": [ "performance-stop-angle-prepend", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-stop-angle-prepend", 0 ],
+                    "destination": [ "performance-stop-angle-send", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-stop-angle-default", 0 ],
+                    "destination": [ "performance-stop-angle", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-grain-duration", 0 ],
+                    "destination": [ "performance-grain-duration-message", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-grain-duration-message", 0 ],
+                    "destination": [ "performance-grain-duration-send", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-grain-duration-default", 0 ],
+                    "destination": [ "performance-grain-duration", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-grain-period", 0 ],
+                    "destination": [ "performance-grain-period-message", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-grain-period-message", 0 ],
+                    "destination": [ "performance-grain-period-send", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-grain-period-default", 0 ],
+                    "destination": [ "performance-grain-period", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-grain-pitch", 0 ],
+                    "destination": [ "performance-grain-pitch-message", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-grain-pitch-message", 0 ],
+                    "destination": [ "performance-grain-pitch-send", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-grain-pitch-default", 0 ],
+                    "destination": [ "performance-grain-pitch", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-grain-random", 0 ],
+                    "destination": [ "performance-grain-random-message", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-grain-random-message", 0 ],
+                    "destination": [ "performance-grain-random-send", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-grain-random-default", 0 ],
+                    "destination": [ "performance-grain-random", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-grain-position", 0 ],
+                    "destination": [ "performance-grain-position-prepend", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-grain-position-prepend", 0 ],
+                    "destination": [ "performance-grain-position-send", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-grain-position-default", 0 ],
+                    "destination": [ "performance-grain-position", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-follow-default", 0 ],
+                    "destination": [ "performance-follow-live", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-follow-live", 0 ],
+                    "destination": [ "performance-input-follow-prepend", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-input-follow-prepend", 0 ],
+                    "destination": [ "performance-input-follow-send", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-grain-play-default", 0 ],
+                    "destination": [ "performance-play-toggle", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-granulator", 0 ],
+                    "destination": [ "performance-grain-audio-send", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-files", 0 ],
+                    "destination": [ "performance-file-audio-send", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-grain-audio-receive", 0 ],
+                    "destination": [ "performance-selector-1", 2 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "performance-file-audio-receive", 0 ],
+                    "destination": [ "performance-selector-2", 2 ]
+                }
             }
         ],
         "parameters": {
@@ -8892,8 +10719,7 @@
                 "0": {
                     "index": 0,
                     "name": "",
-                    "parameters": [ "-", "-", "-", "-", "-", "-", "-", "-" ],
-                    "buttons": [ "-", "-", "-", "-", "-", "-", "-", "-" ]
+                    "parameters": [ "-", "-", "-", "-", "-", "-", "-", "-" ]
                 }
             },
             "parameter_overrides": {
@@ -8918,6 +10744,120 @@
             },
             "inherited_shortname": 1
         },
+        "dependency_cache": [
+            {
+                "name": "archive_session.js",
+                "bootpath": "~/Desktop/M1-Project/Max",
+                "patcherrelativepath": ".",
+                "type": "TEXT",
+                "implicit": 1
+            },
+            {
+                "name": "elevation_mapping.js",
+                "bootpath": "~/Desktop/M1-Project/Max",
+                "patcherrelativepath": ".",
+                "type": "TEXT",
+                "implicit": 1
+            },
+            {
+                "name": "imubu.mxe64",
+                "type": "mx64"
+            },
+            {
+                "name": "mubu.granular~.mxe64",
+                "type": "mx64"
+            },
+            {
+                "name": "mubu.mxe64",
+                "type": "mx64"
+            },
+            {
+                "name": "mubu.record~.mxe64",
+                "type": "mx64"
+            },
+            {
+                "name": "mubu.track.mxe64",
+                "type": "mx64"
+            },
+            {
+                "name": "pitch_modulation.js",
+                "bootpath": "~/Desktop/M1-Project/Max",
+                "patcherrelativepath": ".",
+                "type": "TEXT",
+                "implicit": 1
+            },
+            {
+                "name": "player_assign.maxpat",
+                "bootpath": "~/Desktop/M1-Project/Max",
+                "patcherrelativepath": ".",
+                "type": "JSON",
+                "implicit": 1
+            },
+            {
+                "name": "player_granular.maxpat",
+                "bootpath": "~/Desktop/M1-Project/Max",
+                "patcherrelativepath": ".",
+                "type": "JSON",
+                "implicit": 1
+            },
+            {
+                "name": "presentation_settings.js",
+                "bootpath": "~/Desktop/M1-Project/Max",
+                "patcherrelativepath": ".",
+                "type": "TEXT",
+                "implicit": 1
+            },
+            {
+                "name": "reverb_mix.js",
+                "bootpath": "~/Desktop/M1-Project/Max",
+                "patcherrelativepath": ".",
+                "type": "TEXT",
+                "implicit": 1
+            },
+            {
+                "name": "reverb_session.js",
+                "bootpath": "~/Desktop/M1-Project/Max",
+                "patcherrelativepath": ".",
+                "type": "TEXT",
+                "implicit": 1
+            },
+            {
+                "name": "spat5.oper.mxe64",
+                "type": "mx64"
+            },
+            {
+                "name": "spat5.spat~.mxe64",
+                "type": "mx64"
+            },
+            {
+                "name": "speech_clip.js",
+                "bootpath": "~/Desktop/M1-Project/Max",
+                "patcherrelativepath": ".",
+                "type": "TEXT",
+                "implicit": 1
+            },
+            {
+                "name": "speech_vad_node.js",
+                "bootpath": "~/Desktop/M1-Project/Max",
+                "patcherrelativepath": ".",
+                "type": "TEXT",
+                "implicit": 1
+            },
+            {
+                "name": "test_arm_pad.js",
+                "bootpath": "~/Desktop/M1-Project/Max",
+                "patcherrelativepath": ".",
+                "type": "TEXT",
+                "implicit": 1
+            },
+            {
+                "name": "v13_arms_step1.js",
+                "bootpath": "~/Desktop/M1-Project/Max",
+                "patcherrelativepath": ".",
+                "type": "TEXT",
+                "implicit": 1
+            }
+        ],
         "autosave": 0,
         "styles": [
             {

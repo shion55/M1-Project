@@ -23,7 +23,16 @@ var controls = {
     elev_period_enable: ["settings_elev_period_enable", 0, 0, 1, true],
     elev_period_min: ["settings_elev_period_min", 40, 10, 1000],
     elev_period_max: ["settings_elev_period_max", 120, 10, 1000],
-    elev_period_invert: ["settings_elev_period_invert", 0, 0, 1, true]
+    elev_period_invert: ["settings_elev_period_invert", 0, 0, 1, true],
+    performance_arm_enable: ["performance-auto-enable", 1, 0, 1, true],
+    performance_start_angle: ["performance-start-angle", 80, 10, 90],
+    performance_stop_angle: ["performance-stop-angle", 5, -10, 80],
+    performance_follow_live: ["performance-follow-live", 1, 0, 1, true],
+    performance_grain_position_ms: ["performance-grain-position", 0, 0, 60000],
+    performance_grain_duration_ms: ["performance-grain-duration", 100, 10, 1000],
+    performance_grain_period_ms: ["performance-grain-period", 50, 10, 1000],
+    performance_grain_pitch_cents: ["performance-grain-pitch", 0, -2400, 2400],
+    performance_grain_random_cents: ["performance-grain-random", 0, 0, 1200]
 };
 var keys = Object.keys(controls);
 function status(message) { outlet(0, "set", message); }

@@ -22,6 +22,15 @@
     "elev_period_enable": 0,
     "elev_period_min": 40,
     "elev_period_max": 120,
-    "elev_period_invert": 0
+    "elev_period_invert": 0,
+    "performance_arm_enable": 1,
+    "performance_start_angle": 80,
+    "performance_stop_angle": 5,
+    "performance_follow_live": 1,
+    "performance_grain_position_ms": 0,
+    "performance_grain_duration_ms": 100,
+    "performance_grain_period_ms": 50,
+    "performance_grain_pitch_cents": 0,
+    "performance_grain_random_cents": 0
   }
 }
