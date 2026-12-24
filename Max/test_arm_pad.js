@@ -12,6 +12,7 @@ var enabled = false;
 var focused = false;
 var windowActive = true;
 var draggedHand = null;
+var performanceHand = null;
 var bandEditing = false;
 var bandEnabled = false;
 var bandHalfWidth = 12;
@@ -23,10 +24,10 @@ var hands = {
     L: { az: 180, up: -90, valid: false, color: [0.28, 0.78, 1, 1] },
     R: { az: 180, up: -90, valid: false, color: [1, 0.69, 0.34, 1] }
 };
-// Max key/keyup outlet 2 uses Apple-derived physical key codes.
+// Max key/keyup outlet 4 uses platform-independent key codes.
 var directions = {
-    0: ["L", -1, 0], 1: ["L", 0, -1], 2: ["L", 1, 0], 13: ["L", 0, 1],
-    123: ["R", -1, 0], 124: ["R", 1, 0], 125: ["R", 0, -1], 126: ["R", 0, 1]
+    97: ["L", -1, 0], 115: ["L", 0, -1], 100: ["L", 1, 0], 119: ["L", 0, 1],
+    "-11": ["R", -1, 0], "-12": ["R", 1, 0], "-10": ["R", 0, -1], "-9": ["R", 0, 1]
 };
 var movement = new Task(step, this);
 movement.interval = 25;
@@ -187,6 +188,7 @@ function movePointer(x, y) {
     hand.az = Math.round(360 * clamp((x - p.x) / p.w, 0, 1));
     hand.up = Math.round(90 - 180 * clamp((y - p.y) / p.h, 0, 1));
     hand.valid = true;
+    performanceHand = draggedHand;
     publish();
     mgraphics.redraw();
 }
@@ -211,6 +213,7 @@ function testmode(value) {
     stopMovement();
     testing = nextTesting;
     if (testing) publish();
+    else publishPerformanceHand();
     mgraphics.redraw();
 }
 
@@ -225,6 +228,7 @@ function keydown(code) {
     if (bandEditing || !testing || !enabled || !focused || !windowActive || !directions[code] || held[code]) return;
     var starting = Object.keys(held).length === 0;
     held[code] = true;
+    performanceHand = directions[code][0];
     step();
     if (starting) movement.repeat();
 }
@@ -276,7 +280,17 @@ function clearTracking() {
     }
 }
 
+function publishPerformanceHand() {
+    if (player !== 1) return;
+    var hand = performanceHand && hands[performanceHand];
+    if (testing && enabled && hand && hand.valid)
+        messnamed("m1_performance_test_hand", hand.az, hand.up, 1);
+    else
+        messnamed("m1_performance_test_hand", 180, -90, 0);
+}
+
 function publish() {
+    publishPerformanceHand();
     if (!enabled) {
         clearTracking();
         return;
