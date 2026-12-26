@@ -265,7 +265,7 @@ public class M1Presentation : MonoBehaviour
             text.enableAutoSizing = true;
             sizing.Labels.Add((text,1f));
             text.fontSizeMin = 32;
-            text.GetComponent<LayoutElement>().preferredHeight = 114;
+            text.GetComponent<LayoutElement>().preferredHeight = lines.Count > 4 ? 91 : 114;
         }
 
         var buttons = new GameObject("Buttons", typeof(RectTransform), typeof(HorizontalLayoutGroup));
@@ -284,52 +284,6 @@ public class M1Presentation : MonoBehaviour
         buildButtons(buttons.transform);
 
         return panel;
-    }
-
-    internal static GameObject ConsentPage(Transform parent, TMP_FontAsset font, M1Copy copy,
-        AppFlowController flow)
-    {
-        var page = FullRect("VoicePolicyPanel",parent);
-        page.gameObject.SetActive(false);
-        page.gameObject.AddComponent<Image>().color = M1Palette.Background;
-        var sizing = page.gameObject.AddComponent<NarrativePage>();
-        void Line(int index, float y, float height, float scale)
-        {
-            var rect = VoiceIllustration.Rect(page,"Line",.5f,y,0,0);
-            rect.anchorMin = new Vector2(.045f,y-height/2);
-            rect.anchorMax = new Vector2(.955f,y+height/2);
-            var text = rect.gameObject.AddComponent<TextMeshProUGUI>();
-            text.font = font;
-            text.text = copy.Consent[index];
-            text.alignment = TextAlignmentOptions.Center;
-            text.color = index >= 3 ? M1Palette.Note : M1Palette.Ink;
-            text.enableAutoSizing = true;
-            sizing.Labels.Add((text,scale));
-            text.fontSizeMin = 28;
-            text.textWrappingMode = TextWrappingModes.NoWrap;
-            text.raycastTarget = false;
-        }
-        Line(0,.926f,.088f,.62f);
-        VoiceIllustration.AddVoices(page);
-        Line(1,.607f,.094f,.79f);
-        Line(2,.521f,.073f,.52f);
-        var row = VoiceIllustration.Rect(page,"Choices",.5f,.345f,0,ChoiceDiameter);
-        row.anchorMin = new Vector2(.1f,.345f);
-        row.anchorMax = new Vector2(.9f,.345f);
-        var layout = row.gameObject.AddComponent<HorizontalLayoutGroup>();
-        layout.childAlignment = TextAnchor.MiddleCenter;
-        layout.childControlWidth = layout.childControlHeight = true;
-        layout.childForceExpandWidth = layout.childForceExpandHeight = false;
-        layout.spacing = 164;
-        Choice(row,copy.NoSave,font,flow.PlayWithoutSaving);
-        Choice(row,copy.Save,font,flow.PlayWithSaving);
-        Line(3,.184f,.056f,.46f);
-        Line(4,.13f,.052f,.42f);
-        var cancel = Choice(page,copy.Back,font,flow.CancelExperience,true);
-        var rt = (RectTransform)cancel.transform;
-        rt.anchorMin = rt.anchorMax = new Vector2(.5f,.052f);
-        rt.sizeDelta = new Vector2(448,90);
-        return page.gameObject;
     }
 
     internal const float ChoiceDiameter = 264;

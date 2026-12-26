@@ -1,6 +1,6 @@
 # M1-Project
 
-Unity が体験画面を表示し、同意・録音・体験の操作を OSC で Max に送ります。Max は音声の取り込み、録音の保存・読み込み、グラニュラー処理と 8 チャンネル出力を担当します。身体トラッキングは外部システムから Max に届きます。Ableton Live のセットは録音素材の制作に使います。
+Unity が体験画面を表示し、録音・体験の操作を OSC で Max に送ります。Max は音声の取り込み、一時録音、グラニュラー処理と 8 チャンネル出力を担当します。身体トラッキングは外部システムから Max に届きます。Ableton Live のセットは録音素材の制作に使います。
 
 ## ディレクトリ構成
 
@@ -9,7 +9,7 @@ M1-Project/
 ├── Max/
 │   ├── Voice-Multichannerl-mubu.maxpat
 │   ├── *.js
-│   └── recordings/    実行時の WAV を保存するローカルフォルダー
+│   └── recordings/    旧録音の保護用（現行パッチは読み書きしない）
 ├── M1projectUnity/    Unity プロジェクト
 ├── Tracking/         外部トラッキングとの接続案内
 ├── Ableton/          Live セットと音源素材
@@ -38,8 +38,10 @@ M1-Project/
 4. 身体トラッキングを使う場合は、[外部トラッカーの接続案内](Tracking/README.md)に従って送信先を設定します。Unity と身体トラッキングの受信条件は [OSC 通信仕様](Docs/OSC.md)に記載しています。
 5. 録音素材を編集する場合は、Ableton Live で [`recordingforAI.als`](Ableton/recordingforAI%20Project/recordingforAI.als) を開きます。音源はセットからの相対パス `Samples/Recorded/` にあります。
 
-## ローカル録音
+## 一時録音
 
-録音停止後に Silero VAD が発話区間を検出し、元のサンプルレートで切り出した音声をグラニュラー再生に使います。保存に同意した場合は、体験開始と解析完了の両方を待って、同じ音声を `Max/recordings/speech_0001.wav` 形式で保存します。発話が見つからない場合は再生・保存を行いません。`Max/recordings/.gitignore` が録音ファイルを Git 管理から除外します。旧構成から移行する別の作業コピーでは、ブランチを切り替える前にルートの `recordings/` をリポジトリ外に退避し、切り替え後に `Max/recordings/` に戻してください。
+Interaction は1人の左右の腕に対応する2音源を使用します。録音停止後に Silero VAD が発話区間を検出し、切り出した音声をメモリ内のみでグラニュラー再生に使用します。体験終了時に一時録音を破棄します。WAV ファイルへの保存・過去録音の読み込み・音声類似検索は行いません。Performance の録音バッファと事前録音再生は維持します。
+
+既存の `Max/recordings/` のローカル録音は削除せず、従来どおり Git 管理から除外します。
 
 `Archive/` の旧パッチを動かす場合は、`Archive/recordings/` を作り、必要な WAV のコピーを置いてください。旧パッチの読み書きはこのフォルダー内で行います。旧版の一部は Kontakt 8 とローカルのスナップショットを参照します。NMF 実験パッチは FluCoMa の `fluid.bufnmf~` を使います。

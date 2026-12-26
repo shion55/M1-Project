@@ -53,6 +53,13 @@ function experience(value) {
     if (value !== 0) return;
     recording = false;
     invalidate();
+    // The untrimmed input is temporary too.
+    if (!raw) raw = new MubuJS("voiceRaw");
+    const track = raw.gettrack(1, "audio");
+    if (track) {
+        try { track.clear(); }
+        finally { track.release(); }
+    }
 }
 
 function exportRecording() {

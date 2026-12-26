@@ -5,23 +5,17 @@ public class AppFlowController : MonoBehaviour
 {
     [Header("Panels")]
     [SerializeField] private GameObject mainMenuPanel;
-    [SerializeField] private GameObject archivedConsentPanel;
     [SerializeField] private GameObject recordingPanel;
     [SerializeField] private GameObject descriptionPanel2;
     [SerializeField] private GameObject experiencePanel;
     [SerializeField] private Font japaneseFont;
     [SerializeField] private Font simplifiedChineseFont;
 
-
-    [Header("OSC")]
-    [SerializeField] private OSCManager oscManager;
-
     [Header("Recording Controller")]
     [SerializeField] private RecordingController recordingController;
 
     [SerializeField] private ExperienceController experienceController;
     private GameObject workIntroPanel;
-    private GameObject consentNarrativePanel;
     private M1Presentation presentation;
     private GameObject currentPanel;
     private TMP_FontAsset runtimeFont;
@@ -29,16 +23,6 @@ public class AppFlowController : MonoBehaviour
     private M1Language language;
     private readonly Button[] languageButtons = new Button[3];
     public TMP_FontAsset InterfaceFont => runtimeFont;
-
-    public enum ConsentMode
-    {
-        None = -1,
-        NoSave = 0,
-        Save = 1
-    }
-
-    public ConsentMode CurrentConsent { get; private set; }
-        = ConsentMode.None;
 
     private enum Page
     {
@@ -51,7 +35,6 @@ public class AppFlowController : MonoBehaviour
     private void Awake()
     {
         if (mainMenuPanel == null ||
-            archivedConsentPanel == null ||
             recordingPanel == null ||
             descriptionPanel2 == null ||
             experiencePanel == null)
@@ -62,7 +45,6 @@ public class AppFlowController : MonoBehaviour
             return;
         }
 
-        CurrentConsent = ConsentMode.None;
         BuildPresentationPages();
         ShowPage(Page.MainMenu);
     }
@@ -135,12 +117,10 @@ public class AppFlowController : MonoBehaviour
         }
 
         if (workIntroPanel != null) Destroy(workIntroPanel);
-        if (consentNarrativePanel != null) Destroy(consentNarrativePanel);
         Transform pageParent = mainMenuPanel.transform.parent;
         var roundButton = mainMenuPanel.transform.Find("StartButton").GetComponent<Button>();
         workIntroPanel = M1Presentation.CreateNarrativePanel(pageParent, "WorkIntroductionPanel", font, copy.Intro,
-            buttons => M1Presentation.AddNarrativeButton(buttons, roundButton, copy.Next, font, ShowConsentIntroduction));
-        consentNarrativePanel = M1Presentation.ConsentPage(pageParent,font,copy,this);
+            buttons => M1Presentation.AddNarrativeButton(buttons, roundButton, copy.Next, font, StartRecording));
         M1Presentation.StyleAction(roundButton);
         M1Presentation.StyleAction(descriptionPanel2.transform.Find("NextButton").GetComponent<Button>());
         M1Presentation.StyleAction(experiencePanel.transform.Find("EndButton").GetComponent<Button>());
@@ -170,7 +150,6 @@ public class AppFlowController : MonoBehaviour
         descriptionPanel2.SetActive(page == Page.Description2);
         experiencePanel.SetActive(page == Page.Experience);
         if (workIntroPanel != null) workIntroPanel.SetActive(false);
-        if (consentNarrativePanel != null) consentNarrativePanel.SetActive(false);
         currentPanel = page switch
         {
             Page.MainMenu => mainMenuPanel,
@@ -195,32 +174,12 @@ public class AppFlowController : MonoBehaviour
         else action();
     }
 
-    private void SendConsent(ConsentMode mode)
-    {
-        if (oscManager == null)
-        {
-            Debug.LogError(
-                "[AppFlow] OscManagerが未設定です。", this);
-            return;
-        }
-
-        oscManager.SendInt("/consent", (int)mode);
-    }
-
     public void StartExperience()
     {
         if (presentation != null && presentation.IsTransitioning) return;
         recordingController?.ResetRecording();
 
-        CurrentConsent = ConsentMode.None;
-        SendConsent(CurrentConsent);
-
         ChangePage(() => SetExclusive(workIntroPanel));
-    }
-
-    private void ShowConsentIntroduction()
-    {
-        ChangePage(() => SetExclusive(consentNarrativePanel));
     }
 
     public void StartRecording()
@@ -233,29 +192,9 @@ public class AppFlowController : MonoBehaviour
         ReturnToMainMenu();
     }
 
-    public void PlayWithoutSaving()
-    {
-        ChooseConsent(ConsentMode.NoSave);
-    }
-
-    public void PlayWithSaving()
-    {
-        ChooseConsent(ConsentMode.Save);
-    }
-
-    private void ChooseConsent(ConsentMode mode)
-    {
-        if (presentation != null && presentation.IsTransitioning) return;
-        recordingController?.ResetRecording();
-
-        CurrentConsent = mode;
-        SendConsent(mode);
-        StartRecording();
-    }
     public void ShowDescription2()
     {
         ChangePage(() => ShowPage(Page.Description2));
-
 
     }
     public void ShowExperience()
@@ -266,9 +205,6 @@ public class AppFlowController : MonoBehaviour
     {
         if (presentation != null && presentation.IsTransitioning) return;
         recordingController?.ResetRecording();
-
-        CurrentConsent = ConsentMode.None;
-        SendConsent(CurrentConsent);
 
         ChangePage(() => ShowPage(Page.MainMenu));
     }

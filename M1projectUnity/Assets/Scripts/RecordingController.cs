@@ -50,7 +50,6 @@ public class RecordingController : MonoBehaviour
     {
         if (!isActiveAndEnabled || IsRecording || IsRecordFinished || !view.isActiveAndEnabled ||
             M1Presentation.Instance.IsTransitioning ||
-            appFlowController.CurrentConsent == AppFlowController.ConsentMode.None ||
             !TrySendRecordCommand(1)) return false;
 
         IsRecording = true;

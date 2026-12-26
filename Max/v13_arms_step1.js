@@ -1,8 +1,8 @@
 autowatch = 1;
 inlets = 1;
-outlets = 3;
-// OSC解析と人物IDの振り分けのみ。音響処理なし。
-var slots = [null, null, null];
+outlets = 1;
+// OSC解析と1人の操作権管理のみ。既存の人物IDを優先して保持する。
+var slots = [null];
 var session = null, current = -1, last = -1, heartbeat = 0;
 var members = [], count = null, ids = null, pending = {}, received = {};
 var timeout = 800, task = null;
@@ -18,10 +18,10 @@ function clearSlot(i) {
     slots[i] = null;
 }
 function clearFrame() { current=-1; count=null; ids=null; pending={}; received={}; }
-function reset() { for (var i=0;i<3;i++) clearSlot(i); members=[]; clearFrame(); heartbeat=0; }
+function reset() { for (var i=0;i<1;i++) clearSlot(i); members=[]; clearFrame(); heartbeat=0; }
 function assign() {
     var i,j;
-    for (i=0;i<3;i++) if (slots[i]!==null && members.indexOf(slots[i])<0) clearSlot(i);
+    for (i=0;i<1;i++) if (slots[i]!==null && members.indexOf(slots[i])<0) clearSlot(i);
     for (j=0;j<members.length;j++) {
         if (slots.indexOf(members[j])>=0) continue;
         i=slots.indexOf(null);
@@ -31,7 +31,7 @@ function assign() {
 }
 var fields = [['right/room_az','right/az_valid','Raz'],['right/room_up','right/up_valid','Rup'],['left/room_az','left/az_valid','Laz'],['left/room_up','left/up_valid','Lup']];
 function emit() {
-    for(var i=0;i<3;i++) {
+    for(var i=0;i<1;i++) {
         if(slots[i]===null) continue;
         var p=received[slots[i]] || {}, enabled=p.active===1;
         // どちらかのパケットが欠けたときはvalid=0。角度は更新しない。
