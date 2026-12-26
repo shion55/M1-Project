@@ -12,7 +12,7 @@
         "rect": [
             34.0,
             77.0,
-            1852.0,
+            1280.0,
             921.0
         ],
         "gridsize": [
@@ -29,13 +29,8 @@
                     "maxclass": "comment",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [
-                        37.0,
-                        26.0,
-                        298.0,
-                        27.0
-                    ],
-                    "text": "GRANULAR  |  ONE HAND / CURRENT VOICE"
+                    "patching_rect": [ 37.0, 26.0, 540.0, 27.0 ],
+                    "text": "GRANULAR  |  LEFT POSITION / RIGHT GRAIN"
                 }
             },
             {
@@ -507,30 +502,15 @@
                 "box": {
                     "angle": 270.0,
                     "background": 1,
-                    "bgcolor": [
-                        0.46,
-                        0.47,
-                        0.5,
-                        0.1
-                    ],
+                    "bgcolor": [ 0.46, 0.47, 0.5, 0.1 ],
                     "border": 1,
-                    "bordercolor": [
-                        0.46,
-                        0.47,
-                        0.5,
-                        0.45
-                    ],
+                    "bordercolor": [ 0.46, 0.47, 0.5, 0.45 ],
                     "id": "layout-settings",
                     "maxclass": "panel",
                     "mode": 0,
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [
-                        644.0,
-                        53.0,
-                        498.0,
-                        252.0
-                    ],
+                    "patching_rect": [ 644.0, 53.0, 612.0, 252.0 ],
                     "proportion": 0.5,
                     "rounded": 10
                 }
@@ -592,13 +572,8 @@
                     "maxclass": "comment",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [
-                        75.0,
-                        575.0,
-                        139.0,
-                        24.0
-                    ],
-                    "text": "HAND AUDIO"
+                    "patching_rect": [ 75.0, 575.0, 139.0, 24.0 ],
+                    "text": "VOICE AUDIO"
                 }
             },
             {
@@ -617,24 +592,6 @@
                         26.0
                     ],
                     "text": "r speech_clip_ready"
-                }
-            },
-            {
-                "box": {
-                    "id": "duration-message",
-                    "maxclass": "message",
-                    "numinlets": 2,
-                    "numoutlets": 1,
-                    "outlettype": [
-                        ""
-                    ],
-                    "patching_rect": [
-                        600.0,
-                        275.0,
-                        115.0,
-                        26.0
-                    ],
-                    "text": "duration $1 0"
                 }
             },
             {
@@ -658,18 +615,11 @@
                     "maxclass": "inlet",
                     "numinlets": 0,
                     "numoutlets": 1,
-                    "patching_rect": [
-                        658.0,
-                        102.0,
-                        30.0,
-                        30.0
-                    ],
+                    "patching_rect": [ 658.0, 102.0, 30.0, 30.0 ],
                     "text": "",
                     "index": 3,
-                    "comment": "Valid hand elevation",
-                    "outlettype": [
-                        ""
-                    ]
+                    "comment": "Left elevation / pitch",
+                    "outlettype": [ "" ]
                 }
             },
             {
@@ -707,18 +657,10 @@
                     "id": "mapper",
                     "maxclass": "newobj",
                     "numinlets": 2,
-                    "numoutlets": 2,
-                    "patching_rect": [
-                        710.0,
-                        235.0,
-                        155.0,
-                        26.0
-                    ],
-                    "text": "js elevation_mapping.js",
-                    "outlettype": [
-                        "",
-                        ""
-                    ]
+                    "numoutlets": 3,
+                    "patching_rect": [ 710.0, 235.0, 226.0, 26.0 ],
+                    "text": "js elevation_mapping.js interaction",
+                    "outlettype": [ "", "", "" ]
                 }
             },
             {
@@ -801,6 +743,29 @@
                         "multichannelsignal"
                     ]
                 }
+            },
+            {
+                "box": {
+                    "id": "grain-elevation",
+                    "maxclass": "inlet",
+                    "numinlets": 0,
+                    "numoutlets": 1,
+                    "patching_rect": [ 1183.0, 102.0, 30.0, 30.0 ],
+                    "index": 4,
+                    "comment": "Right elevation / duration and period",
+                    "outlettype": [ "" ]
+                }
+            },
+            {
+                "box": {
+                    "id": "grain-elevation-message",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "patching_rect": [ 1050.0, 188.0, 163.0, 26.0 ],
+                    "text": "prepend grain_elevation",
+                    "outlettype": [ "" ]
+                }
             }
         ],
         "lines": [
@@ -824,44 +789,6 @@
                     ],
                     "source": [
                         "clip-ready",
-                        0
-                    ]
-                }
-            },
-            {
-                "patchline": {
-                    "destination": [
-                        "duration-message",
-                        0
-                    ],
-                    "order": 0,
-                    "source": [
-                        "duration",
-                        0
-                    ]
-                }
-            },
-            {
-                "patchline": {
-                    "destination": [
-                        "position-values",
-                        3
-                    ],
-                    "order": 1,
-                    "source": [
-                        "duration",
-                        0
-                    ]
-                }
-            },
-            {
-                "patchline": {
-                    "destination": [
-                        "granulator",
-                        0
-                    ],
-                    "source": [
-                        "duration-message",
                         0
                     ]
                 }
@@ -1224,6 +1151,27 @@
                         "obj-3",
                         0
                     ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "grain-elevation", 0 ],
+                    "destination": [ "grain-elevation-message", 0 ],
+                    "midpoints": [ 1192.5, 166.0, 1059.5, 166.0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "grain-elevation-message", 0 ],
+                    "destination": [ "mapper", 1 ],
+                    "midpoints": [ 1059.5, 224.0, 926.5, 224.0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "mapper", 2 ],
+                    "destination": [ "position-values", 3 ],
+                    "midpoints": [ 926.5, 314.0, 318.0, 314.0, 318.0, 150.0, 297.3, 150.0 ]
                 }
             }
         ],

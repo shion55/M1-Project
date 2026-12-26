@@ -1,12 +1,15 @@
-// One instance per hand. Inlet 0: elevation; inlet 1: shared controls.
+// Inlet 0: pitch elevation; inlet 1: shared controls and Interaction grain elevation.
 autowatch = 1;
 inlets = 2;
-outlets = 2;
+var interaction = jsarguments[1] === "interaction";
+outlets = interaction ? 3 : 2;
 
 var pitchOn = 0, pitchRange = 12, pitchInvert = 0;
 var periodOn = 0, periodMin = 40, periodMax = 120, periodInvert = 0;
 var manualPeriod = 50, durationMs = 100, slowCents = 0;
 var target = 0.5, smooth = 0.5, lastTime = 0;
+var grainTarget = 0.5, grainSmooth = 0.5;
+var sentDuration = 0;
 var timer = new Task(tick, this);
 function limit(v, lo, hi) {
     v = Number(v);
@@ -16,6 +19,10 @@ function msg_float(v) {
     if (inlet === 0 && isFinite(v)) target = limit((Number(v) + 90) / 180, 0, 1);
 }
 function msg_int(v) { msg_float(v); }
+function grain_elevation(v) {
+    if (interaction && inlet === 1 && isFinite(v))
+        grainTarget = limit((Number(v) + 90) / 180, 0, 1);
+}
 function pitch_enable(v) { pitchOn = v ? 1 : 0; }
 function pitch_range(v) { pitchRange = limit(v, 0, 24); }
 function pitch_invert(v) { pitchInvert = v ? 1 : 0; }
@@ -37,7 +44,22 @@ function tick() {
     var q = periodInvert ? 1 - distance : distance;
     var lo = Math.min(periodMin, periodMax), hi = Math.max(periodMin, periodMax);
     var period = periodOn ? lo + q * (hi - lo) : manualPeriod;
-    var gain = Math.min(1, Math.sqrt(period / durationMs));
+    var effectiveDuration = durationMs;
+    if (interaction) {
+        var heightTarget = periodInvert ? 1 - grainTarget : grainTarget;
+        grainSmooth += (heightTarget - grainSmooth) * (1 - Math.exp(-dt / 150));
+        // Keep the resting settings useful as base values. Custom bounds retain
+        // the existing period controls without changing the Performance mapper.
+        effectiveDuration = limit(durationMs * (0.7 + 0.4 * grainSmooth), 1, 1000);
+        period = periodOn ? hi - grainSmooth * (hi - lo)
+            : limit(manualPeriod * (1.8 - 1.15 * grainSmooth), 1, 1000);
+        if (Math.abs(effectiveDuration - sentDuration) >= 0.05) {
+            sentDuration = effectiveDuration;
+            outlet(0, "duration", effectiveDuration, 0);
+            outlet(2, effectiveDuration);
+        }
+    }
+    var gain = Math.min(1, Math.sqrt(period / effectiveDuration));
     outlet(0, "resampling", cents);
     outlet(0, "period", period, 0);
     outlet(1, gain);
