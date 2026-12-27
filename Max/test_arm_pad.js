@@ -12,7 +12,6 @@ var enabled = false;
 var focused = false;
 var windowActive = true;
 var draggedHand = null;
-var performanceHand = null;
 var held = {};
 var hands = {
     L: { az: 180, up: -90, valid: false, color: [0.28, 0.78, 1, 1] },
@@ -32,7 +31,7 @@ function clamp(value, low, high) {
 
 function plot() {
     var size = mgraphics.size;
-    return { x: 34, y: 25, w: Math.max(1, size[0] - 52), h: Math.max(1, size[1] - 73) };
+    return { x: 34, y: 23, w: Math.max(1, size[0] - 52), h: Math.max(1, size[1] - 54) };
 }
 
 function label(text, x, y, color) {
@@ -67,7 +66,7 @@ function paint() {
         line(x, p.y, x, p.y + p.h, az === 180 ? axisColor : gridColor);
         if (az % 90 === 0) label(az + "\u00b0", x - (az < 100 ? 6 : 10), p.y + p.h + 13, textColor);
     }
-    for (up = -90; up <= 90; up += 30) {
+    for (up = -90; up <= 90; up += (p.h < 66 ? 45 : 30)) {
         y = p.y + p.h * (90 - up) / 180;
         line(p.x, y, p.x + p.w, y, up === 0 ? axisColor : gridColor);
         label(up + "\u00b0", 6, y + 3, textColor);
@@ -92,7 +91,7 @@ function drawHand(side, p, textX, textY) {
     // Distinct shapes keep both cursors visible at the same coordinates.
     if (side === "L") mgraphics.ellipse(x - 6, y - 6, 12, 12);
     else mgraphics.rectangle(x - 4, y - 4, 8, 8);
-    if (hand.valid && enabled && testing && side === "R") mgraphics.fill();
+    if (hand.valid && enabled && testing) mgraphics.fill();
     else mgraphics.stroke();
     label(side + "  " + hand.az + "\u00b0 / " + hand.up + "\u00b0", textX, textY, hand.color);
 }
@@ -125,7 +124,6 @@ function movePointer(x, y) {
     hand.az = Math.round(360 * clamp((x - p.x) / p.w, 0, 1));
     hand.up = Math.round(90 - 180 * clamp((y - p.y) / p.h, 0, 1));
     hand.valid = true;
-    performanceHand = draggedHand;
     publish();
     mgraphics.redraw();
 }
@@ -150,7 +148,6 @@ function testmode(value) {
     stopMovement();
     testing = nextTesting;
     if (testing) publish();
-    else publishPerformanceHand();
     mgraphics.redraw();
 }
 
@@ -165,7 +162,6 @@ function keydown(code) {
     if (!testing || !enabled || !focused || !windowActive || !directions[code] || held[code]) return;
     var starting = Object.keys(held).length === 0;
     held[code] = true;
-    performanceHand = directions[code][0];
     step();
     if (starting) movement.repeat();
 }
@@ -216,17 +212,7 @@ function clearTracking() {
     }
 }
 
-function publishPerformanceHand() {
-    if (player !== 1) return;
-    var hand = performanceHand && hands[performanceHand];
-    if (testing && enabled && hand && hand.valid)
-        messnamed("m1_performance_test_hand", hand.az, hand.up, 1);
-    else
-        messnamed("m1_performance_test_hand", 180, -90, 0);
-}
-
 function publish() {
-    publishPerformanceHand();
     if (!enabled) {
         clearTracking();
         return;
@@ -242,7 +228,7 @@ function publish() {
         messnamed(side + "upValid" + player, hand.valid ? 1 : 0);
     }
     messnamed("bodyactive" + player, 1);
-    // Refresh the selected angles after the arm selector has evaluated both hands.
+    // Refresh both angles after the validity gates have updated.
     for (var arm in hands) {
         messnamed(arm + "up" + player, hands[arm].up);
         messnamed(arm + "az" + player, hands[arm].az);
